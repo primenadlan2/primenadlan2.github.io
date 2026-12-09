@@ -4,7 +4,7 @@ const CFG = {
   url: 'https://wvcfwcxoipbuvkjwhmvk.supabase.co',
   anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2Y2Z3Y3hvaXBidXZrandobXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MTQ2MjUsImV4cCI6MjExMjM5MDYyNX0.RW8MlP1WIjIqf1IA_e7RcVRArp56ePENaDQYs0J4AsY',
   site: 'https://primenadlan2.github.io',
-  wa: '972502572525', tel: '0552409773'
+  wa: '972552409773', tel: '0552409773'
 };
 const AREAS = ['לב העיר','מרכז העיר','כרם התימנים','נווה צדק','מונטיפיורי','פלורנטין','הצפון הישן','הצפון החדש','כיכר המדינה','בבלי','רמת אביב','נווה אביבים','צהלה','הדר יוסף','תכנית ל','רמת החייל','תל ברוך','נחלת יצחק','יד אליהו','יפו','רמת גן','אחר'];
 const FEATS = ['מרפסת','חניה','מעלית','ממ״ד','מחסן','מיזוג','מרוהטת','חיות מחמד','משופצת','גינה'];
