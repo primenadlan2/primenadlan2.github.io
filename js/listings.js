@@ -162,6 +162,7 @@ async function mountBoard(el, filtersEl) {
   const q = new URLSearchParams(location.search); if (q.get('area')) filtersEl.querySelector('#fa').value = q.get('area');
   const draw = () => { const d = filtersEl.querySelector('#fd').value, a = filtersEl.querySelector('#fa').value, r = filtersEl.querySelector('#fr').value, p = +filtersEl.querySelector('#fp').value.replace(/\D/g, '');
     const F = L.filter(l => (!d || l.deal === d) && (!a || l.area === a) && (!r || (r === '4' ? l.rooms >= 4 : Math.floor(l.rooms || 0) === +r)) && (!p || !l.price || l.price <= p));
+    if (!L.length) { el.innerHTML = `<div class="pl-empty">עוד אין כאן מודעות. היו הראשונים לפרסם נכס, בחינם.</div>`; return; }
     if (!F.length) { el.innerHTML = `<div class="pl-empty">אין כרגע מודעות שמתאימות לסינון.</div>`; return; }
     if (a) { el.innerHTML = `<div class="pl-grid">${F.map(card).join('')}</div>`; return; }
     const by = {}; F.forEach(l => (by[l.area] = by[l.area] || []).push(l));
