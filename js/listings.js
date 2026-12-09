@@ -183,7 +183,7 @@ function openForm(deal) {
 <label>מה יש בנכס</label><div class="pl-fx">${FEATS.map(f => `<label><input type="checkbox" name="f" value="${f}">${f}</label>`).join('')}</div>
 <label>תיאור<textarea name="description" rows="3" maxlength="1500" placeholder="כמה מילים על הנכס"></textarea></label>
 <label>תמונות (עד 15)</label><div class="pl-drop" tabindex="0"><b>📷 לחצו להעלאת תמונות</b><span style="font-size:14px;color:var(--mut)">או גררו לכאן</span><input type="file" accept="image/*" multiple hidden></div><div class="pl-thumbs"></div>
-<div class="pl-two"><label>שם *<input name="owner_name" maxlength="60" autocomplete="name" required></label><label>נייד * <small style="font-weight:400">(עד 2 נכסים לכל מספר)</small><input name="owner_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required></label></div>
+<div class="pl-two"><label>שם *<input name="owner_name" maxlength="60" autocomplete="name" required></label><label>נייד *<input name="owner_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required></label></div>
 <label class="pl-ok"><input type="checkbox" name="consent" checked><span>אני בעל/ת הנכס (או מורשה מטעמו) ומאשר/ת לפריים נדל״ן לפרסם את הנכס באתר ולהציג ולשווק אותו ללקוחותיה, ללא בלעדיות, ללא עלות וללא התחייבות.</span></label>
 <p class="pl-err" hidden></p><button class="pl-go" type="submit">פרסום המודעה ←</button></form>`);
   const f = box.querySelector('form'), inp = box.querySelector('input[type=file]'), drop = box.querySelector('.pl-drop'), th = box.querySelector('.pl-thumbs'), err = box.querySelector('.pl-err'), go = box.querySelector('.pl-go');
@@ -212,7 +212,7 @@ function openForm(deal) {
       const r = await create(d);
       const link = `${CFG.site}/rent.html#l=${r.id}`, dlink = `${CFG.site}/rent.html?del=${r.id}&t=${r.del_token}`;
       box.innerHTML = `<button class="pl-x" aria-label="סגירה">×</button><div class="pl-done"><div class="big">🎉</div><h3 style="font:800 28px Heebo,sans-serif;margin:0">המודעה באוויר!</h3><p>המודעה פורסמה באתר תחת <b>${esc(d.p_area)}</b>, ואנחנו כבר מציגים אותה ללקוחות שמחפשים בדיוק כזה.</p><a class="pl-go" style="text-decoration:none" href="${link}">לצפייה במודעה</a><p style="font-size:14px;margin:6px 0 0">שמרו את הקישור הזה. דרכו תוכלו להוריד את המודעה כשהנכס יושכר:</p><code>${esc(dlink)}</code><a class="pl-own" style="padding:12px;border-radius:12px;text-decoration:none;font-weight:800" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent('היי, פרסמתי עכשיו נכס באתר: ' + link)}">💬 שלחו לנו עוד תמונות בווצאפ</a></div>`;
-    } catch (x) { fail(/phone limit/.test(x.message) ? 'ממספר הנייד הזה כבר פורסמו 2 נכסים, שזה המקסימום. להסרת מודעה קיימת או לעזרה, דברו איתנו.' : 'משהו השתבש בפרסום. נסו שוב, או שלחו לנו בווצאפ.'); }
+    } catch (x) { fail(/phone limit/.test(x.message) ? 'לא ניתן לפרסם נכס נוסף ממספר זה. לעזרה, דברו איתנו.' : 'משהו השתבש בפרסום. נסו שוב, או שלחו לנו בווצאפ.'); }
   };
 }
 
