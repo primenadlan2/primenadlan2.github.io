@@ -97,7 +97,7 @@ a{color:inherit}
   </div>
   <ul class="chips"><li><button type="button" data-svc="rent">השכרה <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="sale">מכירה וקנייה <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="owners">שיווק נכסים לבעלים <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="advice">ייעוץ וליווי <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="manage">ניהול נכסים <span aria-hidden="true">↓</span></button></li></ul>
  </div>
- <div class="hbg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=2200&q=80" alt="" style="object-position:center 65%"></div>
+ <div class="hbg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=2200&q=80" alt="" style="object-position:center 100%"></div>
  <div class="in hstrip">
   <figure class="lc"><img src="img/lux/villa.jpg" alt="וילות עם בריכה"><figcaption><b>וילות עם בריכה</b><small>צהלה · רמת אביב</small></figcaption></figure>
   <figure class="lc"><img src="img/lux/terrace.jpg" alt="מרפסות גג ונוף לעיר"><figcaption><b>נוף לעיר</b><small>לב העיר · הצפון הישן</small></figcaption></figure>
@@ -108,9 +108,9 @@ a{color:inherit}
 <style>
 .hero{background:#0f1013;color:#fff;padding-bottom:clamp(30px,4vw,60px);isolation:isolate}
 .hbg{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.hbg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 22s ease-out forwards;filter:saturate(1.05)}
+.hbg img{width:100%;height:100%;object-fit:cover;transform-origin:center bottom;transform:scale(1.08);animation:kb 22s ease-out forwards;filter:saturate(1.05)}
 @keyframes kb{to{transform:scale(1)}}
-.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(12,13,16,.92) 0%,rgba(12,13,16,.72) 45%,rgba(12,13,16,.35) 100%),linear-gradient(to top,#0f1013 0%,rgba(15,16,19,0) 45%)}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(12,13,16,.86) 0%,rgba(12,13,16,.55) 45%,rgba(12,13,16,.12) 100%),linear-gradient(to top,#0f1013 0%,rgba(15,16,19,0) 22%)}
 .hero .eb{color:#d8cfbf}
 .hero h1 span:first-child{color:#fff}
 .hero .tg{color:#fff}
