@@ -85,7 +85,7 @@ a{color:inherit}
 </style>
 <section class="band hero" id="top">
  <div class="in">
-  <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="45" y="0" width="10" height="100" rx="5"/><rect x="45" y="0" width="10" height="100" rx="5" transform="rotate(45 50 50)"/><rect x="45" y="0" width="10" height="100" rx="5" transform="rotate(90 50 50)"/><rect x="45" y="0" width="10" height="100" rx="5" transform="rotate(135 50 50)"/></g></svg>
+  <svg class="star key" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="38" r="22"/><circle cx="38" cy="38" r="8"/><path d="M54 54 L104 104"/><path d="M84 84 L96 72"/><path d="M94 94 L104 84"/></svg>
   <p class="eb"><b style="color:var(--gold);letter-spacing:.08em">פריים נדל״ן</b> · ייעוץ · ניהול · תיווך · שיווק נכסי נדל״ן</p>
   <h1><span>נדל״ן בתל אביב,</span><span>מהחיפוש ועד המפתח.</span></h1>
   <p class="tg">מוצאים. בודקים. סוגרים.</p>
@@ -97,18 +97,44 @@ a{color:inherit}
   </div>
   <ul class="chips"><li><button type="button" data-svc="rent">השכרה <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="sale">מכירה וקנייה <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="owners">שיווק נכסים לבעלים <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="advice">ייעוץ וליווי <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="manage">ניהול נכסים <span aria-hidden="true">↓</span></button></li></ul>
  </div>
- <div class="sky" aria-hidden="true"><svg id="sky" preserveAspectRatio="xMidYMax slice"></svg></div>
+ <div class="hbg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=2200&q=80" alt="" style="object-position:center 85%"></div>
+ <div class="in hstrip">
+  <figure class="lc"><img src="img/lux/villa.jpg" alt="וילות עם בריכה"><figcaption><b>וילות עם בריכה</b><small>צהלה · רמת אביב</small></figcaption></figure>
+  <figure class="lc"><img src="img/lux/terrace.jpg" alt="מרפסות גג ונוף לעיר"><figcaption><b>נוף לעיר</b><small>לב העיר · הצפון הישן</small></figcaption></figure>
+  <figure class="lc"><img src="img/lux/interior.jpg" alt="עיצוב פנים"><figcaption><b>עיצוב יוקרתי</b><small>כל האזורים</small></figcaption></figure>
+ </div>
+ <div class="sky" aria-hidden="true" hidden><svg id="sky" preserveAspectRatio="xMidYMax slice"></svg></div>
 </section>
+<style>
+.hero{background:#0f1013;color:#fff;padding-bottom:clamp(30px,4vw,60px);isolation:isolate}
+.hbg{position:absolute;inset:0;bottom:auto;height:min(100%,max(66.7vw,640px));z-index:-1;overflow:hidden}
+.hbg img{width:100%;height:100%;object-fit:cover;transform-origin:center bottom;transform:scale(1.04);animation:kb 22s ease-out forwards;filter:saturate(1.05)}
+@keyframes kb{to{transform:scale(1)}}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(12,13,16,.9) 0%,rgba(12,13,16,.68) 42%,rgba(12,13,16,.15) 100%),linear-gradient(to top,#0f1013 0%,rgba(15,16,19,0) 18%)}
+.hero .eb{color:#d8cfbf}
+.hero h1 span:first-child{color:#fff}
+.hero .tg{color:#fff}
+.hero p{color:#cfc8bb}
+.hero .btn.ol{color:#fff;border-color:rgba(255,255,255,.7)}
+.hero .btn.ol:hover{background:rgba(255,255,255,.08)}
+.hero .chips button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(6px)}
+.hero .star{color:var(--gold)}
+.star.key{animation:keyf 5s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(201,164,106,.35))}
+@keyframes keyf{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}}
+.hstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(34px,5vw,70px);opacity:0;animation:up .9s .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hstrip .lc{height:clamp(200px,20vw,290px)}
+@media(max-width:700px){.hstrip{grid-template-columns:1fr 1fr}.hstrip .lc{height:170px}.hstrip .lc:first-child{grid-column:1/-1;height:210px}.hstrip .lc:not(:first-child) b{font-size:19px}.hstrip .lc figcaption{padding:14px 16px}.hbg::after{background:linear-gradient(to top,#0f1013 5%,rgba(12,13,16,.78) 50%,rgba(12,13,16,.55) 100%)}}
+</style>
 <style>
 .qk{background:light-dark(#FFFAEE,var(--bg));padding-top:clamp(40px,6vw,80px);padding-bottom:0}
 .big2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.bc{position:relative;border-radius:22px;padding:clamp(24px,3vw,40px);overflow:hidden;cursor:pointer;border:0;text-align:start;font:inherit;color:inherit;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.bc{position:relative;border-radius:22px;padding:clamp(22px,2.6vw,34px);overflow:hidden;cursor:pointer;border:0;text-align:start;font:inherit;color:inherit;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .bc:hover{transform:translateY(-5px);box-shadow:0 20px 44px #0000002a}
 .bc.a{background:#16181d;color:#fff}
 .bc.b{background:var(--gold);color:#16181d}
 .bc .k{font-size:14px;letter-spacing:.14em;font-weight:700;opacity:.75}
-.bc h3{font-size:clamp(30px,3.6vw,52px);font-weight:800;letter-spacing:-.02em;margin:10px 0 12px;line-height:1}
-.bc p{margin:0 0 22px;font-size:18px;opacity:.9;max-width:46ch}
+.bc h3{font-size:clamp(28px,3vw,44px);font-weight:800;letter-spacing:-.02em;margin:10px 0 12px;line-height:1}
+.bc p{margin:0 0 20px;font-size:17px;opacity:.9;max-width:46ch}
 .bc .go{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px;padding:13px 22px;border-radius:999px}
 .bc.a .go{background:var(--gold2);color:#16181d}
 .bc.b .go{background:#16181d;color:#fff}
@@ -261,10 +287,10 @@ document.addEventListener('click',e=>{const sv=e.target.closest('[data-svc]');if
 <style>
 .lux{background:light-dark(#FFFAEE,var(--bg));padding-top:clamp(50px,7vw,100px)}
 .lux .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-.lux h2{font-size:clamp(36px,5.4vw,72px);font-weight:800;letter-spacing:-.03em;line-height:.98}
+.lux h2{font-size:clamp(34px,4.6vw,62px);font-weight:800;letter-spacing:-.03em;line-height:.98}
 .lux h2 span{color:var(--gold)}
 .lux .hd p{max-width:420px;color:var(--mut);margin:0}
-.luxg{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(220px,22vw,320px);gap:16px}
+.luxg{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(190px,18vw,265px);gap:14px}
 .lc{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#222}
 .lc.big{grid-column:span 2;grid-row:span 2}
 .lc img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -275,8 +301,8 @@ document.addEventListener('click',e=>{const sv=e.target.closest('[data-svc]');if
 .lc.big b{font-size:clamp(26px,3vw,42px)}
 .lc small{color:#e9dcc2;font-size:14px}
 .lux .note{font-size:12px;color:var(--mut);margin:12px 0 0}
-@media(max-width:860px){.luxg{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.lc.big{grid-column:1/-1;grid-row:span 1;}}
-@media(max-width:560px){.luxg{grid-template-columns:1fr;grid-auto-rows:240px}}
+@media(max-width:860px){.luxg{grid-template-columns:1fr 1fr;grid-auto-rows:175px}.lc.big{grid-column:1/-1;grid-row:span 1;}}
+@media(max-width:560px){.luxg{grid-template-columns:1fr;grid-auto-rows:210px}}
 </style>
 <section class="band lux" id="lux"><div class="in">
  <div class="hd">
