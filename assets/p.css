@@ -19,5 +19,6 @@ a{color:inherit}.top{position:sticky;top:0;z-index:5;background:rgba(22,24,29,.9
 .lb button{position:absolute;top:12px;inset-inline-end:12px;background:#fff;border:0;border-radius:999px;width:42px;height:42px;font-size:22px;cursor:pointer}
 .lb .nx,.lb .pv{top:50%;transform:translateY(-50%)}.lb .nx{inset-inline-end:auto;inset-inline-start:12px}.lb .pv{inset-inline-end:12px;top:50%}
 .lb .cnt{position:absolute;bottom:16px;color:#fff;font-size:15px}
-.foot{text-align:center;color:var(--mut);font-size:14px;margin-top:30px}
+.foot{text-align:center;color:var(--mut);font-size:14px;margin-top:14px}
+.home{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}.home .btn{flex:1 1 160px;max-width:260px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
