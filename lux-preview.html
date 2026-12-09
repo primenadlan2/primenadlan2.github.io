@@ -107,10 +107,10 @@ a{color:inherit}
 </section>
 <style>
 .hero{background:#0f1013;color:#fff;padding-bottom:clamp(30px,4vw,60px);isolation:isolate}
-.hbg{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.hbg img{width:100%;height:100%;object-fit:cover;transform-origin:center bottom;transform:scale(1.08);animation:kb 22s ease-out forwards;filter:saturate(1.05)}
+.hbg{position:absolute;inset:0;bottom:auto;height:min(100%,max(66.7vw,640px));z-index:-1;overflow:hidden}
+.hbg img{width:100%;height:100%;object-fit:cover;transform-origin:center bottom;transform:scale(1.04);animation:kb 22s ease-out forwards;filter:saturate(1.05)}
 @keyframes kb{to{transform:scale(1)}}
-.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(12,13,16,.86) 0%,rgba(12,13,16,.55) 45%,rgba(12,13,16,.12) 100%),linear-gradient(to top,#0f1013 0%,rgba(15,16,19,0) 22%)}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(12,13,16,.9) 0%,rgba(12,13,16,.68) 42%,rgba(12,13,16,.15) 100%),linear-gradient(to top,#0f1013 0%,rgba(15,16,19,0) 18%)}
 .hero .eb{color:#d8cfbf}
 .hero h1 span:first-child{color:#fff}
 .hero .tg{color:#fff}
