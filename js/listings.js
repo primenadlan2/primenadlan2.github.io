@@ -126,20 +126,19 @@ function inquiry(id, via) { try { fetch(`${CFG.url}/rest/v1/rpc/log_inquiry`, { 
 /* ---------- views ---------- */
 const title = l => `${esc(l.kind || 'דירה')}${l.rooms ? ' ' + esc(l.rooms) + ' חד׳' : ''} · ${esc(l.area)}`;
 const card = l => `<article class="pl-card" data-l="${l.id}"><div class="pl-ph">${l.photos && l.photos[0] ? `<img loading="lazy" src="${esc(l.photos[0])}" alt="${title(l)}">` : ''}<span class="pl-badge">${l.deal === 'sale' ? 'למכירה' : 'להשכרה'}</span>${l.photos && l.photos.length > 1 ? `<span class="pl-cnt">📷 ${l.photos.length}</span>` : ''}</div>
-<div class="pl-b"><span class="a">${title(l)}</span><span class="m">${[l.street && esc(l.street), l.sqm && esc(l.sqm) + ' מ״ר', l.floor && 'קומה ' + esc(l.floor)].filter(Boolean).join(' · ')}</span><span class="p">${nis(l.price)}</span><span class="d">פורסם ${ago(l.created_at)} · מפרסם פרטי</span></div></article>`;
+<div class="pl-b"><span class="a">${title(l)}</span><span class="m">${[l.street && esc(l.street), l.sqm && esc(l.sqm) + ' מ״ר', l.floor && 'קומה ' + esc(l.floor)].filter(Boolean).join(' · ')}</span><span class="p">${nis(l.price)}</span><span class="d">פורסם ${ago(l.created_at)}</span></div></article>`;
 let CACHE = [];
 function openDetail(l) {
   const link = `${CFG.site}/rent.html#l=${l.id}`;
-  const own = `היי${l.owner_name ? ' ' + l.owner_name : ''}, ראיתי את ה${l.kind || 'דירה'} ב${l.area} שפרסמת באתר פריים נדל״ן. היא עדיין רלוונטית?`;
-  const pri = `היי, אני מתעניין/ת ב${l.kind || 'דירה'}${l.rooms ? ' ' + l.rooms + ' חד׳' : ''} ב${l.area}${l.street ? ', ' + l.street : ''} (${nis(l.price)}) מהאתר.\n${link}`;
+  const wa = `היי, אני מתעניין/ת ב${l.kind || 'דירה'}${l.rooms ? ' ' + l.rooms + ' חד׳' : ''} ב${l.area}${l.street ? ', ' + l.street : ''} (${nis(l.price)}) שראיתי באתר. אפשר פרטים ותיאום צפייה?\n${link}`;
   history.replaceState(null, '', '#l=' + l.id);
   modal(`${l.photos && l.photos.length ? `<div class="pl-gal">${l.photos.map(p => `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
 <div class="pl-in"><h3>${title(l)}</h3><div style="font:800 24px Heebo,sans-serif;color:var(--gold,#b8945a)">${nis(l.price)}${l.deal === 'rent' && l.price ? ' <small style="font-size:15px;color:var(--mut)">לחודש</small>' : ''}</div>
 <div class="pl-chips">${[l.street, l.sqm && l.sqm + ' מ״ר', l.floor && 'קומה ' + l.floor, l.entry && 'כניסה ' + l.entry, ...(l.features || [])].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
 ${l.description ? `<p style="white-space:pre-line;line-height:1.7;margin:8px 0 0">${esc(l.description)}</p>` : ''}
-<p style="font-size:13px;color:var(--mut);margin:12px 0 0">פורסם ${ago(l.created_at)} על ידי מפרסם פרטי · המידע באחריות המפרסם</p>
-<div class="pl-acts"><a class="pl-own" data-n="own" target="_blank" rel="noopener" href="https://wa.me/972${l.owner_phone.slice(1)}?text=${encodeURIComponent(own)}">💬 לבעל הנכס${l.owner_name ? ' – ' + esc(l.owner_name) : ''}</a>
-<a class="pl-pri" data-n="pri" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(pri)}">⭐ דרך פריים נדל״ן</a></div></div>`);
+<p style="font-size:13px;color:var(--mut);margin:12px 0 0">פורסם ${ago(l.created_at)}</p>
+<div class="pl-acts"><a class="pl-own" data-n="call" href="tel:${CFG.tel}">📞 לפרטים ותיאום צפייה</a>
+<a class="pl-pri" data-n="wa" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(wa)}">💬 שליחת הודעה</a></div></div>`);
   md.querySelectorAll('[data-n]').forEach(a => a.addEventListener('click', () => inquiry(l.id, a.dataset.n)));
 }
 function bind(root) { root.addEventListener('click', e => { const c = e.target.closest('[data-l]'); if (c) { const l = CACHE.find(x => x.id === c.dataset.l); l && openDetail(l); } }); }
@@ -184,7 +183,7 @@ function openForm(deal) {
 <label>מה יש בנכס</label><div class="pl-fx">${FEATS.map(f => `<label><input type="checkbox" name="f" value="${f}">${f}</label>`).join('')}</div>
 <label>תיאור<textarea name="description" rows="3" maxlength="1500" placeholder="כמה מילים על הנכס"></textarea></label>
 <label>תמונות (עד 15)</label><div class="pl-drop" tabindex="0"><b>📷 לחצו להעלאת תמונות</b><span style="font-size:14px;color:var(--mut)">או גררו לכאן</span><input type="file" accept="image/*" multiple hidden></div><div class="pl-thumbs"></div>
-<div class="pl-two"><label>שם *<input name="owner_name" maxlength="60" autocomplete="name" required></label><label>נייד * <input name="owner_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required></label></div>
+<div class="pl-two"><label>שם *<input name="owner_name" maxlength="60" autocomplete="name" required></label><label>נייד * <small style="font-weight:400">(עד 2 נכסים לכל מספר)</small><input name="owner_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required></label></div>
 <label class="pl-ok"><input type="checkbox" name="consent" checked><span>אני בעל/ת הנכס (או מורשה מטעמו) ומאשר/ת לפריים נדל״ן לפרסם את הנכס באתר ולהציג ולשווק אותו ללקוחותיה, ללא בלעדיות, ללא עלות וללא התחייבות.</span></label>
 <p class="pl-err" hidden></p><button class="pl-go" type="submit">פרסום המודעה ←</button></form>`);
   const f = box.querySelector('form'), inp = box.querySelector('input[type=file]'), drop = box.querySelector('.pl-drop'), th = box.querySelector('.pl-thumbs'), err = box.querySelector('.pl-err'), go = box.querySelector('.pl-go');
@@ -213,7 +212,7 @@ function openForm(deal) {
       const r = await create(d);
       const link = `${CFG.site}/rent.html#l=${r.id}`, dlink = `${CFG.site}/rent.html?del=${r.id}&t=${r.del_token}`;
       box.innerHTML = `<button class="pl-x" aria-label="סגירה">×</button><div class="pl-done"><div class="big">🎉</div><h3 style="font:800 28px Heebo,sans-serif;margin:0">המודעה באוויר!</h3><p>המודעה פורסמה באתר תחת <b>${esc(d.p_area)}</b>, ואנחנו כבר מציגים אותה ללקוחות שמחפשים בדיוק כזה.</p><a class="pl-go" style="text-decoration:none" href="${link}">לצפייה במודעה</a><p style="font-size:14px;margin:6px 0 0">שמרו את הקישור הזה. דרכו תוכלו להוריד את המודעה כשהנכס יושכר:</p><code>${esc(dlink)}</code><a class="pl-own" style="padding:12px;border-radius:12px;text-decoration:none;font-weight:800" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent('היי, פרסמתי עכשיו נכס באתר: ' + link)}">💬 שלחו לנו עוד תמונות בווצאפ</a></div>`;
-    } catch (x) { fail(/too many/.test(x.message) ? 'פרסמתם כבר כמה מודעות היום. נסו שוב מחר או דברו איתנו.' : 'משהו השתבש בפרסום. נסו שוב, או שלחו לנו בווצאפ.'); }
+    } catch (x) { fail(/phone limit/.test(x.message) ? 'ממספר הנייד הזה כבר פורסמו 2 נכסים, שזה המקסימום. להסרת מודעה קיימת או לעזרה, דברו איתנו.' : 'משהו השתבש בפרסום. נסו שוב, או שלחו לנו בווצאפ.'); }
   };
 }
 
