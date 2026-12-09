@@ -23,7 +23,7 @@ h1,h2,h3{font-family:"Heebo","Assistant",sans-serif;line-height:1.1;letter-spaci
 h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
 h3{font-size:20px;font-weight:700}
 a{color:inherit}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
 .in{max-width:1180px;margin:0 auto}
 .sub{color:var(--mut);max-width:62ch;margin:10px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 17px "Assistant",sans-serif}
@@ -51,33 +51,252 @@ a{color:inherit}
 </style>
 <header class="top"><div class="in">
  <a class="logo" href="#top"><span class="mark">P</span><span><b>פריים נדל״ן</b><small>ייעוץ, ניהול, תיווך ושיווק נדל״ן</small></span></a>
- <nav class="menu" aria-label="ניווט ראשי"><a href="#services">שירותים</a><a href="#tenants">לשוכרים ולקונים</a><a href="#owners">לבעלי נכסים</a><a href="#areas">אזורים</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a><a href="#contact">צור קשר</a></nav>
+ <nav class="menu" aria-label="ניווט ראשי"><a href="#services">שירותים</a><a href="#lux">יוקרה</a><a href="rent.html">לוח נכסים</a><a href="#tenants">לשוכרים ולקונים</a><a href="#owners">לבעלי נכסים</a><a href="#areas">אזורים</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a><a href="#contact">צור קשר</a></nav>
  <a class="call" href="tel:0552409773">055-2409773</a>
 </div></header>
 
 <style>
-.hero{padding-bottom:0;padding-top:clamp(28px,4vw,52px);background:var(--bg)}
-.hero .in{display:grid;gap:22px}
-.hero h1{font-size:clamp(34px,4.6vw,58px);font-weight:800;max-width:22ch}
-.hero p{font-size:clamp(18px,1.6vw,21px);color:var(--mut);max-width:56ch;margin:0}
+.hero{padding-bottom:0;padding-top:clamp(36px,6vw,90px);background:light-dark(#FFFAEE,var(--bg));position:relative;overflow:hidden}
+.hero .in{display:grid;gap:22px;position:relative}
+.hero .eb{font-size:15px;letter-spacing:.16em;color:var(--mut);margin:0;font-weight:600}
+.hero h1{font-size:clamp(48px,8.4vw,118px);font-weight:800;line-height:.95;letter-spacing:-.035em;max-width:none}
+.hero h1 span{display:block;opacity:0;transform:translateY(40px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.15s;color:var(--gold)}
+.hero .tg{font:700 clamp(22px,2.6vw,34px)/1.25 "Heebo",sans-serif;color:var(--ink);margin:0;opacity:0;animation:up .9s .35s cubic-bezier(.2,.7,.2,1) forwards}
+.hero p{font-size:clamp(18px,1.6vw,21px);color:var(--mut);max-width:56ch;margin:0;opacity:0;animation:up .9s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .acts{opacity:0;animation:up .9s .65s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.star{position:absolute;inset-inline-end:max(5vw,16px);bottom:clamp(10px,2vw,30px);width:clamp(80px,11vw,150px);aspect-ratio:1;color:var(--gold);animation:spin 16s linear infinite;z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .chips{max-width:calc(100% - clamp(120px,15vw,210px))}
+@media(max-width:700px){.hero .chips{max-width:none}}
+@media(max-width:700px){.star{position:static;width:70px;margin-bottom:-6px}}
+@media (prefers-reduced-motion:reduce){.hero h1 span,.hero .tg,.hero p,.hero .acts{animation:none;opacity:1;transform:none}.star{animation:none}}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
-.chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.chips li{list-style:none}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 15px "Heebo",sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.chips button:hover{border-color:var(--gold);transform:translateY(-2px)}
+.chips button span{color:var(--gold);font-weight:800;margin-inline-start:4px}
+.svc.flash{animation:flash 1.8s ease .5s}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--gold2),0 18px 40px rgba(0,0,0,.4)}}
 .sky{position:relative;height:clamp(200px,24vw,320px);margin:clamp(16px,2.4vw,28px) calc(-1*max(5vw,16px)) 0}
 .sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
 <section class="band hero" id="top">
  <div class="in">
-  <h1>נדל״ן בתל אביב, מהחיפוש ועד המפתח</h1>
-  <p>מחפשים דירה, מוכרים, משכירים או רק רוצים להבין את השוק? אנחנו עוברים על כל המאגרים כל יום, מסננים את הרעש ומלווים אתכם עד החתימה.</p>
+  <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="45" y="0" width="10" height="100" rx="5"/><rect x="45" y="0" width="10" height="100" rx="5" transform="rotate(45 50 50)"/><rect x="45" y="0" width="10" height="100" rx="5" transform="rotate(90 50 50)"/><rect x="45" y="0" width="10" height="100" rx="5" transform="rotate(135 50 50)"/></g></svg>
+  <p class="eb"><b style="color:var(--gold);letter-spacing:.08em">פריים נדל״ן</b> · ייעוץ · ניהול · תיווך · שיווק נכסי נדל״ן</p>
+  <h1><span>נדל״ן בתל אביב,</span><span>מהחיפוש ועד המפתח.</span></h1>
+  <p class="tg">מוצאים. בודקים. סוגרים.</p>
+  <p>היכרות עמוקה עם השוק, שקיפות וליווי אישי, מהשיחה הראשונה ועד החתימה.</p>
   <div class="acts">
-   <a class="btn wa" href="https://wa.me/972502572525?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9E%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%A0%D7%93%D7%9C%D7%B4%D7%9F">דברו איתנו בווצאפ</a>
-   <a class="btn ol" href="#services">מה אנחנו עושים</a>
+   <a class="btn wa" href="https://wa.me/972552409773?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9E%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%A0%D7%93%D7%9C%D7%B4%D7%9F">דברו איתנו בווצאפ</a>
+   <a class="btn ol" href="#quick" data-publish="">פרסום נכס בחינם</a>
+   <a class="btn ol" href="rent.html">לוח הנכסים המלא ←</a>
   </div>
-  <ul class="chips"><li>השכרה</li><li>מכירה וקנייה</li><li>שיווק נכסים לבעלים</li><li>ייעוץ וליווי</li><li>ניהול נכסים</li></ul>
+  <ul class="chips"><li><button type="button" data-svc="rent">השכרה <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="sale">מכירה וקנייה <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="owners">שיווק נכסים לבעלים <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="advice">ייעוץ וליווי <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="manage">ניהול נכסים <span aria-hidden="true">↓</span></button></li></ul>
  </div>
  <div class="sky" aria-hidden="true"><svg id="sky" preserveAspectRatio="xMidYMax slice"></svg></div>
 </section>
+<style>
+.qk{background:light-dark(#FFFAEE,var(--bg));padding-top:clamp(40px,6vw,80px);padding-bottom:0}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bc{position:relative;border-radius:22px;padding:clamp(24px,3vw,40px);overflow:hidden;cursor:pointer;border:0;text-align:start;font:inherit;color:inherit;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.bc:hover{transform:translateY(-5px);box-shadow:0 20px 44px #0000002a}
+.bc.a{background:#16181d;color:#fff}
+.bc.b{background:var(--gold);color:#16181d}
+.bc .k{font-size:14px;letter-spacing:.14em;font-weight:700;opacity:.75}
+.bc h3{font-size:clamp(30px,3.6vw,52px);font-weight:800;letter-spacing:-.02em;margin:10px 0 12px;line-height:1}
+.bc p{margin:0 0 22px;font-size:18px;opacity:.9;max-width:46ch}
+.bc .go{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px;padding:13px 22px;border-radius:999px}
+.bc.a .go{background:var(--gold2);color:#16181d}
+.bc.b .go{background:#16181d;color:#fff}
+.bc .free{position:absolute;inset-inline-end:22px;top:22px;background:#16181d;color:var(--gold2);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;transform:rotate(-6deg)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.tile{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,#1f2229,#16181d);border:1px solid rgba(217,191,140,.28);border-radius:16px;padding:16px 18px;cursor:pointer;font:inherit;color:#f3efe6;text-align:start;transition:border-color .2s,transform .2s,box-shadow .2s}
+.tile:hover{border-color:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.tile b{color:var(--gold2)}
+.tile .e{font-size:26px;line-height:1}
+.tile b{display:block;font-size:16px}
+.tile small{color:#b9b4a8;font-size:13px}
+@media(max-width:900px){.big2{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
+/* modal */
+.md{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.md.on{display:flex}
+.mb{background:var(--card);color:var(--ink);border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:24px 22px;position:relative}
+.mb h3{font-size:26px;font-weight:800;margin:0 0 6px}
+.mb .s{color:var(--mut);margin:0 0 16px;font-size:16px}
+.mx{position:absolute;inset-inline-end:14px;top:12px;background:none;border:0;font-size:28px;cursor:pointer;color:var(--mut)}
+.mb form{display:grid;gap:12px;background:none;border:0;border-radius:0;padding:0}
+.mb .two label,.mb form>label{margin:0}
+.mb label{display:grid;gap:5px;font-size:14px;color:var(--mut);font-weight:600}
+.mb input,.mb select,.mb textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.mb .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+.mb .fx{display:flex;flex-wrap:wrap;gap:8px}
+.mb .fx label{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;color:var(--ink);cursor:pointer}
+.mb .ok{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fbf3e2,#23262c);border-radius:12px;padding:12px;color:var(--ink);font-weight:500}
+.mb .ok input{margin-top:4px;width:18px;height:18px}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.ch a,.ch button{display:grid;place-items:center;gap:4px;padding:14px 8px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.ch .w{background:#1fb85a;color:#fff}.ch .m{background:#2563eb;color:#fff}.ch .c{background:#16181d;color:#fff}
+.ch span{font-size:24px}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+
+.pop{position:absolute;z-index:45;width:min(760px,calc(100vw - 24px));background:#16181d;color:#f3efe6;border:1px solid rgba(217,191,140,.35);border-radius:18px;padding:20px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top center;transition:opacity .28s ease,transform .32s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.pop.on{opacity:1;transform:none;pointer-events:auto}
+.pop::before{content:"";position:absolute;top:-7px;inset-inline-start:var(--ax,40px);width:12px;height:12px;background:#16181d;border-top:1px solid rgba(217,191,140,.35);border-inline-start:1px solid rgba(217,191,140,.35);transform:rotate(45deg)}
+.pop .ey{font-size:12px;letter-spacing:.16em;color:var(--gold2);font-weight:700;margin:0 0 6px}
+.pop h4{font:800 22px/1.15 "Heebo",sans-serif;margin:0 0 8px;color:#fff;letter-spacing:-.01em}
+.pop p{margin:0 0 12px;font-size:15px;line-height:1.65;color:#cfcabd}
+.pop ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.pop li{display:flex;gap:8px}.pop li::before{content:"✦";color:var(--gold2);font-size:12px;margin-top:3px}
+.pop .cta{display:block;width:100%;border:0;border-radius:12px;padding:11px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#16181d;font:800 15px "Heebo",sans-serif;cursor:pointer}
+@media(max-width:640px){.pop .cta+.rw{margin-top:0}}
+.pop .rw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pop .rw a{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;color:#f3efe6;border:1px solid rgba(255,255,255,.14);transition:background .2s,border-color .2s}
+.pop .rw a:hover{background:rgba(217,191,140,.14);border-color:var(--gold2)}
+.pop .pg{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
+.pop .pg>div:last-child{border-inline-start:1px solid rgba(217,191,140,.22);padding-inline-start:22px}
+.pop .pg p{margin:0}
+@media(max-width:640px){.pop .pg{grid-template-columns:1fr;gap:12px}.pop .pg>div:last-child{border:0;padding:0}}
+.pop .pb{display:grid;gap:10px;margin-top:16px;align-items:center}.pop .pb.two2{grid-template-columns:1fr 1.3fr}
+@media(max-width:640px){.pop .pb.two2{grid-template-columns:1fr}}
+.pop .x{position:absolute;top:10px;inset-inline-end:12px;background:none;border:0;color:#8f8a7e;font-size:20px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.pop{transition:none}}
+/* sticky mobile bar */
+.sbar{display:none}
+@media(max-width:760px){.sbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;inset-inline:0;bottom:0;z-index:40;background:#16181d;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+ .sbar a{display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;text-decoration:none;font-weight:800;padding:11px 6px;border-radius:12px;font-size:15px}
+ .sbar .w{background:#1fb85a}.sbar .m{background:#2563eb}.sbar .c{background:#2f3340}
+ body{padding-bottom:70px}}
+</style>
+<section class="band qk" id="quick"><div class="in">
+ <div class="big2">
+  <button class="bc a" data-open="seek"><span class="k">מחפשים דירה?</span><h3>ספרו לנו מה אתם מחפשים,<br><span style="color:var(--gold2);font-weight:600">ועוד היום סוכן יחזור אליכם<br>עם מבחר נכסים.</span></h3><p>נכסים שנבחרו במיוחד עבורכם, עם תמונות ופרטים מלאים.</p><span class="go">אני מחפש/ת דירה ←</span></button>
+  <button class="bc b" data-publish=""><span class="free">בחינם</span><span class="k">רוצים לפרסם נכס?</span><h3>מעלים נכס להשכרה<br>או למכירה. בחינם.</h3><p>ממלאים פרטים בדקה, והנכס עולה ללוח הנכסים באתר, מול הקהל הרחב. בנוסף, אנחנו מציגים אותו ללקוחות שלנו שמחפשים בדיוק כזה. בלי בלעדיות ובלי התחייבות.</p><span class="go">פרסום נכס בחינם ←</span></button>
+ </div>
+ <div class="tiles">
+  <button class="tile" data-act="tour"><span class="e">📅</span><span><b>תיאום צפייה</b><small>בדירה שראיתם אצלנו</small></span></button>
+  <button class="tile" data-act="value"><span class="e">💰</span><span><b>כמה שווה הנכס שלי?</b><small>הערכת מחיר חינם</small></span></button>
+  <button class="tile" data-act="buy"><span class="e">🏡</span><span><b>מחפשים לקנות</b><small>דירה או בית</small></span></button>
+  <button class="tile" data-act="manage"><span class="e">🧾</span><span><b>ניהול נכס</b><small>בלי כאב ראש</small></span></button>
+  <button class="tile" data-act="contract"><span class="e">✍️</span><span><b>בדיקת חוזה</b><small>לפני שחותמים</small></span></button>
+  <button class="tile" data-act="lux"><span class="e">✨</span><span><b>נכסי יוקרה</b><small>פנטהאוז, וילה, דירת גן</small></span></button>
+  <button class="tile" data-act="callback"><span class="e">📞</span><span><b>שתחזרו אליי</b><small>בזמן שנוח לי</small></span></button>
+  <button class="tile" data-act="other"><span class="e">💬</span><span><b>שאלה אחרת</b><small>כל דבר שעולה לכם</small></span></button>
+ </div>
+</div></section>
+
+<div class="md" id="md" role="dialog" aria-modal="true"><div class="mb" id="mbx"></div></div>
+<nav class="sbar" aria-label="יצירת קשר מהירה">
+ <a class="w" href="https://wa.me/972552409773">💬 ווצאפ</a>
+ <a class="m" href="sms:0502572525">✉️ SMS</a>
+ <a class="c" href="tel:0552409773">📞 חיוג</a>
+</nav>
+<script>
+(()=>{
+const WA='972552409773',SMS='0502572525',TEL='0552409773';
+const md=document.getElementById('md'),box=document.getElementById('mbx');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const smsHref=t=>'sms:'+SMS+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);
+const chooser=t=>`<div class="ch"><a class="w" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}"><span>💬</span>ווצאפ</a><a class="m" href="${smsHref(t)}"><span>✉️</span>SMS</a><a class="c" href="tel:${TEL}"><span>📞</span>חיוג</a></div>`;
+const open=h=>{box.innerHTML='<button class="mx" aria-label="סגירה">×</button>'+h;md.classList.add('on');document.body.style.overflow='hidden'};
+const close=()=>{md.classList.remove('on');document.body.style.overflow=''};
+md.addEventListener('click',e=>{if(e.target===md||e.target.classList.contains('mx'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const ACT={tour:['תיאום צפייה','ראיתם דירה אצלנו ורוצים לראות אותה? נתאם צפייה בזמן שנוח לכם, לרוב עוד באותו יום!','היי, אשמח לתאם צפייה בדירה.'],value:['כמה שווה הנכס שלי?','הערכת מחיר חינם לנכס שלכם, לפי עסקאות ומודעות אמיתיות באזור, כדי שתדעו בדיוק איפה אתם עומדים.','היי, אשמח להערכת מחיר לנכס שלי. הכתובת: '],buy:['מחפשים לקנות','מחפשים דירה או בית לקנייה? נאתר עבורכם נכסים מתאימים, נבדוק אותם ונלווה אתכם עד העברת הבעלות.','היי, אני מחפש/ת לקנות דירה. אזור: , תקציב: '],manage:['ניהול נכס','רוצים הכנסה מהנכס בלי להתעסק? אנחנו מטפלים בשוכרים, בחוזים, בתשלומים ובתקלות.','היי, אשמח לשמוע על ניהול הנכס שלי.'],contract:['בדיקת חוזה','לפני שחותמים: נעבור על החוזה, הערבויות והבטחונות ונסביר כל סעיף, כדי שלא יהיו הפתעות.','היי, אשמח שתעברו לי על חוזה לפני חתימה.'],lux:['נכסי יוקרה','פנטהאוזים, וילות ודירות גן ברמה הגבוהה ביותר, בדיסקרטיות ובליווי אישי.','היי, אני מתעניין/ת בנכס יוקרה (פנטהאוז / וילה / דירת גן).'],callback:['שתחזרו אליי','השאירו הודעה עם זמן שנוח לכם, ונחזור אליכם בדיוק אז.','היי, אשמח שתחזרו אליי. זמן נוח: '],other:['שאלה אחרת','כל שאלה על נדל״ן, שכירות, קנייה או מכירה. נשמח לעזור.','היי, יש לי שאלה: ']};
+const FEATS=['מרפסת','חניה','מעלית','ממ״ד','מחסן','מיזוג','מרוהטת','חיות מחמד'];
+function seekForm(){open(`<h3>מחפשים דירה?</h3><p class="s">כמה פרטים, ותקבלו עוד היום מבחר דירות מתאימות.</p>
+<form id="sf"><div class="two"><label>שם<input name="n" autocomplete="name"></label><label>טלפון<input name="p" type="tel" autocomplete="tel"></label></div>
+<div class="two"><label>אזורים<input name="a" placeholder="למשל הצפון הישן, לב העיר"></label><label>תקציב עד<input name="b" inputmode="numeric" placeholder="₪"></label></div>
+<div class="two"><label>חדרים<select name="r"><option>1-1.5</option><option selected>2-2.5</option><option>3-3.5</option><option>4+</option></select></label><label>כניסה<input name="e" placeholder="מיידי / תאריך"></label></div>
+<label>חשוב לי</label><div class="fx">${FEATS.map(f=>`<label><input type="checkbox" name="f" value="${f}">${f}</label>`).join('')}</div>
+<label>עוד משהו<textarea name="m" rows="2"></textarea></label>
+<p class="hint">איך לשלוח?</p><div id="sch"></div></form>`);
+ const f=document.getElementById('sf'),upd=()=>{const d=new FormData(f);const t=['היי איתמר, אני מחפש/ת דירה להשכרה 🏠',d.get('n')&&'שם: '+d.get('n'),d.get('p')&&'טלפון: '+d.get('p'),d.get('a')&&'אזורים: '+d.get('a'),d.get('b')&&'תקציב עד: '+d.get('b')+' ₪','חדרים: '+d.get('r'),d.get('e')&&'כניסה: '+d.get('e'),d.getAll('f').length&&'חשוב לי: '+d.getAll('f').join(', '),d.get('m')].filter(Boolean).join('\n');document.getElementById('sch').innerHTML=chooser(t)};
+ f.addEventListener('input',upd);upd()}
+function listForm(){open(`<h3>פרסום נכס בחינם</h3><p class="s">ממלאים, שולחים, ואת התמונות שולחים לנו אחר כך בווצאפ.</p>
+<form id="lf"><div class="two"><label>סוג<select name="t"><option>להשכרה</option><option>למכירה</option></select></label><label>נכס<select name="k"><option>דירה</option><option>דירת גן</option><option>פנטהאוז / גג</option><option>בית פרטי</option><option>יחידת דיור</option><option>משרד / מסחרי</option></select></label></div>
+<div class="two"><label>כתובת<input name="a" placeholder="רחוב, מספר, עיר"></label><label>שכונה<input name="h"></label></div>
+<div class="two"><label>חדרים<input name="r" inputmode="decimal"></label><label>מ״ר<input name="s" inputmode="numeric"></label></div>
+<div class="two"><label>קומה<input name="fl" placeholder="למשל 3 מתוך 5"></label><label>מחיר מבוקש<input name="p" inputmode="numeric" placeholder="₪"></label></div>
+<label>כניסה<input name="e" placeholder="מיידי / תאריך"></label>
+<label>מה יש בנכס</label><div class="fx">${FEATS.map(f=>`<label><input type="checkbox" name="f" value="${f}">${f}</label>`).join('')}</div>
+<div class="two"><label>שם בעל הנכס<input name="n" autocomplete="name"></label><label>טלפון<input name="ph" type="tel" autocomplete="tel"></label></div>
+<label>תיאור קצר<textarea name="d" rows="2"></textarea></label>
+<label class="ok"><input type="checkbox" name="ok" checked><span>אני מאשר/ת לפריים נדל״ן להציג ולשווק את הנכס ללקוחותיה, ללא בלעדיות, ללא עלות וללא התחייבות.</span></label>
+<p class="hint">איך לשלוח?</p><div id="lch"></div></form>`);
+ const f=document.getElementById('lf'),upd=()=>{const d=new FormData(f);const t=['היי איתמר, אני רוצה לפרסם נכס '+d.get('t')+' 🔑',d.get('k')+(d.get('a')?' · '+d.get('a'):'')+(d.get('h')?' ('+d.get('h')+')':''),[d.get('r')&&d.get('r')+' חד׳',d.get('s')&&d.get('s')+' מ״ר',d.get('fl')&&'קומה '+d.get('fl')].filter(Boolean).join(' · '),d.get('p')&&'מחיר: '+d.get('p')+' ₪',d.get('e')&&'כניסה: '+d.get('e'),d.getAll('f').length&&'יש: '+d.getAll('f').join(', '),d.get('d'),d.get('n')&&'שם: '+d.get('n'),d.get('ph')&&'טלפון: '+d.get('ph'),d.get('ok')?'✅ מאשר/ת לפריים נדל״ן לשווק את הנכס ללקוחותיה, ללא בלעדיות.':'','(תמונות אשלח בהודעה נפרדת)'].filter(Boolean).join('\n');document.getElementById('lch').innerHTML=chooser(t)};
+ f.addEventListener('input',upd);f.addEventListener('change',upd);upd()}
+const SVC={
+rent:['השכרה','הדירה הנכונה, לפני כולם.','אליכם מגיעות רק דירות שעומדות בדיוק בדרישות שלכם, עם כל הפרטים והתמונות, לפני שהן נחטפות.',['רק דירות רלוונטיות וזמינות','דף תמונות מסודר לכל דירה','תיאום צפיות מהיר, לעיתים באותו היום','משא ומתן על המחיר והתנאים, ובדיקת החוזה לפני חתימה'],'היי איתמר, אני מחפש/ת דירה להשכרה.'],
+sale:['מכירה וקנייה','העסקה הגדולה, בידיים בטוחות.','מתמחור מדויק לפי עסקאות אמת, דרך שיווק מקצועי וסינון קונים רציניים, ועד העברת הבעלות. בשקיפות מלאה.',['הערכת שווי לפי עסקאות ומודעות אמיתיות','שיווק ממוקד מול מאגר קונים פעיל','ניהול משא ומתן מקצועי','ליווי עד החתימה והעברת הבעלות'],'היי איתמר, אשמח לשמוע על ליווי במכירה / קנייה של נכס.'],
+owners:['שיווק נכסים לבעלים','הנכס שלכם, מול הקהל הנכון.','אנחנו מציגים את הנכס שלכם ללקוחות שמחפשים בדיוק אותו, ומביאים רק פניות איכותיות. בלי בלעדיות ובלי עלות.',['שיווק ללא בלעדיות וללא עלות','מאגר לקוחות פעיל ומסונן','סינון מוקדם לפני כל צפייה','ליווי בחוזה, בבטחונות ובמסירה'],'היי איתמר, יש לי נכס ואשמח שתשווק אותו.'],
+advice:['ייעוץ וליווי','החלטה נכונה מתחילה בשאלה הנכונה.','ניתוח מחירים, בדיקת הנכס, החוזה והבטחונות, והסבר ברור של כל סעיף, כדי שתחתמו בביטחון מלא.',['ניתוח מחירים ושוק באזור','מה לבדוק בדירה ובבניין','בדיקת חוזה, ערבויות ובטחונות','ליווי עד המסירה, כולל פרוטוקול'],'היי איתמר, אשמח לייעוץ וליווי.'],
+manage:['ניהול נכסים','הכנסה מהנכס, בלי כאב ראש.','שוכרים איכותיים, חידושי חוזה, מעקב תשלומים וטיפול בתקלות. אתם נהנים מהתשואה, ואנחנו דואגים לכל השאר.',['איתור שוכרים וחידושי חוזה','מעקב תשלומים שוטף','טיפול בתקלות מול בעלי מקצוע','דיווח מסודר לבעלים'],'היי איתמר, אשמח לשמוע על ניהול הנכס שלי.']};
+let POP=null,POPK=null;
+const popClose=()=>{if(POP){const p=POP;p.classList.remove('on');setTimeout(()=>p.remove(),250);POP=null;POPK=null}};
+const svcOpen=(k,el)=>{const s=SVC[k];if(!s)return;if(POPK===el){popClose();return}popClose();
+ const t=encodeURIComponent(s[4]);const p=document.createElement('div');p.className='pop';p.setAttribute('role','dialog');
+ const extra=k==='owners'?'<button type="button" class="cta" data-publish="">פרסום הנכס שלי בחינם ←</button>':k==='rent'?'<button type="button" class="cta" data-open="seek">ספרו לנו מה אתם מחפשים ←</button>':'';
+ p.innerHTML=`<button class="x" aria-label="סגירה">×</button><div class="pg"><div><p class="ey">${esc(s[0])}</p><h4>${esc(s[1])}</h4><p>${esc(s[2])}</p></div><div><ul>${s[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pb${extra?' two2':''}">${extra.replace('margin-bottom:10px','')}<div class="rw"><a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${t}">💬 ווצאפ</a><a href="${smsHref(s[4])}">✉️ SMS</a><a href="tel:${TEL}">📞 חיוג</a></div></div>`;
+ document.body.appendChild(p);const r=el.getBoundingClientRect(),W=p.offsetWidth;
+ let left=r.left+r.width/2-W/2+scrollX;left=Math.max(12+scrollX,Math.min(left,scrollX+document.documentElement.clientWidth-W-12));
+ p.style.left=left+'px';p.style.top=(r.bottom+scrollY+12)+'px';
+ const ax=r.left+r.width/2+scrollX-left;p.style.setProperty('--ax',(document.dir==='rtl'||document.documentElement.dir==='rtl'?(W-ax-6):(ax-6))+'px');
+ requestAnimationFrame(()=>p.classList.add('on'));POP=p;POPK=el;
+ p.querySelector('.x').onclick=popClose;p.querySelector('[data-open]')&&p.querySelector('[data-open]').addEventListener('click',popClose)};
+document.addEventListener('click',e=>{if(POP&&!POP.contains(e.target)&&!e.target.closest('[data-svc]'))popClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape')popClose()});
+addEventListener('resize',popClose);
+document.addEventListener('click',e=>{const sv=e.target.closest('[data-svc]');if(sv&&sv.closest('.chips')){e.preventDefault();const sec=document.getElementById('services');sec&&sec.scrollIntoView({behavior:'smooth',block:'start'});const c=document.querySelector('#svcs [data-svc="'+sv.dataset.svc+'"]');if(c){c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}return}if(sv){e.preventDefault();svcOpen(sv.dataset.svc,sv);return}
+ const o=e.target.closest('[data-open]'),a=e.target.closest('[data-act]');
+ if(o){e.preventDefault();o.dataset.open==='seek'?seekForm():listForm()}
+ else if(a){const [h,d,t]=ACT[a.dataset.act];open(`<h3>${esc(h)}</h3><p class="s" style="color:var(--ink);font-size:17px;line-height:1.6">${esc(d)}</p><p class="s" style="margin-top:-6px">ההודעה כבר מוכנה. אפשר לערוך ולשלוח:</p><label style="display:grid;gap:6px;font-size:14px;color:var(--mut);font-weight:600">ההודעה<textarea id="qt" rows="3" style="font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px">${esc(t)}</textarea></label><div id="qch"></div>`);
+  const q=document.getElementById('qt'),u=()=>document.getElementById('qch').innerHTML=chooser(q.value);q.addEventListener('input',u);u()}});
+})();
+</script>
+
+<style>
+.lux{background:light-dark(#FFFAEE,var(--bg));padding-top:clamp(50px,7vw,100px)}
+.lux .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.lux h2{font-size:clamp(36px,5.4vw,72px);font-weight:800;letter-spacing:-.03em;line-height:.98}
+.lux h2 span{color:var(--gold)}
+.lux .hd p{max-width:420px;color:var(--mut);margin:0}
+.luxg{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(220px,22vw,320px);gap:16px}
+.lc{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#222}
+.lc.big{grid-column:span 2;grid-row:span 2}
+.lc img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.lc:hover img{transform:scale(1.08)}
+.lc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,12,.78),rgba(10,10,12,0) 55%);pointer-events:none}
+.lc figcaption{position:absolute;inset-inline:0;bottom:0;z-index:1;padding:18px 22px;color:#fff;display:grid;gap:2px}
+.lc b{font:800 clamp(20px,2vw,28px) "Heebo",sans-serif}
+.lc.big b{font-size:clamp(26px,3vw,42px)}
+.lc small{color:#e9dcc2;font-size:14px}
+.lux .note{font-size:12px;color:var(--mut);margin:12px 0 0}
+@media(max-width:860px){.luxg{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.lc.big{grid-column:1/-1;grid-row:span 1;}}
+@media(max-width:560px){.luxg{grid-template-columns:1fr;grid-auto-rows:240px}}
+</style>
+<section class="band lux" id="lux"><div class="in">
+ <div class="hd">
+  <h2>מדירה ראשונה<br><span>ועד נכס יוקרה.</span></h2>
+  <p>פנטהאוזים עם בריכת גג, וילות, בתים עם מדשאה ומרפסות עם נוף לעיר. אותה עבודה מסודרת, בכל רמת מחיר.</p>
+ </div>
+ <div class="luxg">
+  <figure class="lc big"><img src="img/lux/villa.jpg" alt="וילות עם בריכה" loading="lazy"><figcaption><b>וילות עם בריכה</b><small>צהלה · רמת אביב · אפקה</small></figcaption></figure>
+  <figure class="lc "><img src="img/lux/penthouse.jpg" alt="פנטהאוזים עם בריכת גג" loading="lazy"><figcaption><b>פנטהאוזים עם בריכת גג</b><small>הצפון הישן · כיכר המדינה</small></figcaption></figure>
+  <figure class="lc "><img src="img/lux/terrace.jpg" alt="מרפסות גג ונוף לעיר" loading="lazy"><figcaption><b>מרפסות גג ונוף לעיר</b><small>לב העיר · הצפון הישן</small></figcaption></figure>
+  <figure class="lc "><img src="img/lux/garden.jpg" alt="בתים עם מדשאה" loading="lazy"><figcaption><b>בתים עם מדשאה</b><small>רמת החייל · צהלה · נווה אביבים</small></figcaption></figure>
+  <figure class="lc "><img src="img/lux/interior.jpg" alt="עיצוב פנים ברמה אחרת" loading="lazy"><figcaption><b>עיצוב פנים ברמה אחרת</b><small>כל האזורים</small></figcaption></figure>
+  <figure class="lc "><img src="img/lux/house-night.jpg" alt="בתים פרטיים" loading="lazy"><figcaption><b>בתים פרטיים</b><small>אפקה · תל ברוך · רמת אביב</small></figcaption></figure>
+ </div>
+ <p class="note">התמונות להמחשה בלבד · Unsplash</p>
+</div></section>
+
+<script src="js/listings.js"></script>
+
+
 
 <style>
 .dk{background:var(--dark);color:#eeebe4}
@@ -109,31 +328,27 @@ a{color:inherit}
 </style>
 <section class="band" id="tenants"><div class="in">
  <h2>למה לפנות אלינו</h2>
- <p class="sub">שוק הדירות בתל אביב מהיר. דירה טובה יכולה להיחטף תוך ימים, ומודעות רבות כבר לא רלוונטיות כשמגיעים אליהן. העבודה שלנו היא להגיע ראשונים ולחסוך לכם את הבזבוז.</p>
+ <p class="sub">בשוק המהיר של תל אביב, מי שמגיע ראשון סוגר. זה מה שאנחנו עושים בשבילכם.</p>
  <div class="two">
   <div class="side">
    <h3>לשוכרים ולקונים</h3>
    <ul class="ticks">
-    <li>סורקים כל בוקר את כל המאגרים, כולל מודעות של בעלים פרטיים</li>
+    <li>מבחר רחב של נכסים, לפני כולם</li>
     <li>שולחים רק מה שמתאים לאזור, לתקציב, לחדרים ולמה שחובה לכם</li>
-    <li>בודקים לפני ששולחים שהדירה באמת עדיין פנויה</li>
-    <li>לכל דירה דף תמונות מסודר, בלי לרדוף אחרי מודעות</li>
-    <li>מתאמים צפיות מהר, לפעמים עוד באותו יום</li>
+    <li>רק דירות רלוונטיות וזמינות</li>
     <li>משא ומתן על המחיר והתנאים, ובדיקת החוזה לפני חתימה</li>
    </ul>
-   <a class="btn wa" href="https://wa.me/972502572525?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9E%D7%A8%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%97%D7%A4%D7%A9%2F%D7%AA%20%D7%93%D7%99%D7%A8%D7%94">אני מחפש/ת דירה</a>
+   <a class="btn wa" href="https://wa.me/972552409773?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9E%D7%A8%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%97%D7%A4%D7%A9%2F%D7%AA%20%D7%93%D7%99%D7%A8%D7%94">אני מחפש/ת דירה</a>
   </div>
   <div class="side" id="owners">
    <h3>לבעלי דירות ונכסים</h3>
    <ul class="ticks">
     <li>שיווק הנכס גם בלי בלעדיות, מול מאגר לקוחות פעיל ומסונן</li>
-    <li>מודעה מקצועית עם כל הפרטים ותמונות מסודרות</li>
     <li>סינון שוכרים או קונים רציניים לפני שהם מגיעים לצפייה</li>
     <li>הערכת מחיר לפי עסקאות ומודעות אמיתיות באזור</li>
     <li>ליווי בחוזה, בבטחונות ובמסירת הנכס</li>
-    <li>ניהול שוטף של הנכס למי שלא רוצה להתעסק</li>
    </ul>
-   <a class="btn gd" href="https://wa.me/972502572525?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9E%D7%A8%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A0%D7%9B%D7%A1%20%D7%9C%D7%94%D7%A9%D7%9B%D7%A8%D7%94%2F%D7%9E%D7%9B%D7%99%D7%A8%D7%94">יש לי נכס לשיווק</a>
+   <a class="btn gd" href="https://wa.me/972552409773?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9E%D7%A8%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A0%D7%9B%D7%A1%20%D7%9C%D7%94%D7%A9%D7%9B%D7%A8%D7%94%2F%D7%9E%D7%9B%D7%99%D7%A8%D7%94">יש לי נכס לשיווק</a>
   </div>
  </div>
 </div></section>
@@ -152,7 +367,7 @@ a{color:inherit}
  <p class="sub">ארבעה שלבים פשוטים. אתם אומרים מה אתם צריכים, ואנחנו עושים את העבודה השחורה.</p>
  <ol class="steps">
   <li><h3>שיחה קצרה</h3><p>בווצאפ או בטלפון: מה אתם מחפשים או מה יש לכם, תקציב, אזור, מועד ומה חשוב לכם באמת.</p></li>
-  <li><h3>סינון והתאמה</h3><p>עוברים על כל מה שיש בשוק ושולחים לכם רק את מה שעומד בדרישות, עם תמונות ופרטים מלאים.</p></li>
+  <li><h3>התאמה אישית</h3><p>שולחים לכם רק את מה שעומד בדרישות, עם תמונות ופרטים מלאים.</p></li>
   <li><h3>צפיות</h3><p>מתאמים צפיות בזמנים שנוחים לכם, מגיעים יחד ועונים על כל שאלה במקום.</p></li>
   <li><h3>מו״מ וחתימה</h3><p>מנהלים את המשא ומתן, בודקים את החוזה והבטחונות, ומלווים עד קבלת המפתח.</p></li>
  </ol>
@@ -169,7 +384,7 @@ a{color:inherit}
 </style>
 <section class="band" id="areas"><div class="in">
  <h2>האזורים שאנחנו מכירים מקרוב</h2>
- <p class="sub">אנחנו לא עובדים על כל העיר. אנחנו מתמקדים בשכונות שאנחנו מכירים רחוב אחרי רחוב, וזה מה שמאפשר לנו להיות מהירים ומדויקים.</p>
+ <p class="sub">אנחנו פועלים בכל תל אביב, ומכירים כל שכונה רחוב אחרי רחוב. זה מה שמאפשר לנו להיות מהירים ומדויקים.</p>
  <div class="areas" id="areaList"></div>
 </div></section>
 
@@ -183,18 +398,7 @@ a{color:inherit}
 .quote .btn{margin-top:6px}
 @media(max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band dk"><div class="in why">
- <div>
-  <h2>מה תקבלו מאיתנו</h2>
-  <p class="sub">בלי הבטחות גדולות. רק עבודה מסודרת שאפשר לבדוק.</p>
- </div>
- <dl>
-  <div><dt>זמינות אמיתית</dt><dd>עונים בווצאפ ובטלפון, מעדכנים בכל שלב ולא נעלמים אחרי הצפייה.</dd></div>
-  <div><dt>שקיפות מלאה</dt><dd>אם יש בדירה משהו שכדאי לדעת, אתם שומעים את זה מאיתנו לפני שאתם נוסעים לראות אותה.</dd></div>
-  <div><dt>רק מה שמתאים</dt><dd>לא נשלח לכם עשרות דירות כדי למלא מכסה. כל דירה שמגיעה אליכם נבדקה מול הדרישות שלכם.</dd></div>
-  <div><dt>ליווי עד הסוף</dt><dd>מהשיחה הראשונה דרך המשא ומתן והחוזה ועד המסירה. גם אחרי החתימה אפשר להתקשר.</dd></div>
- </dl>
-</div></section>
+
 
 <style>
 .faq{display:grid;gap:10px;margin-top:26px;max-width:860px}
@@ -231,8 +435,8 @@ textarea{min-height:96px;resize:vertical}
   <h2>בואו נדבר</h2>
   <p class="sub">ספרו לנו בכמה מילים מה אתם צריכים, ונחזור אליכם עוד היום.</p>
   <div class="cards">
-   <div class="cc"><div><b>משרד</b><span>055-2409773</span></div><a class="btn ol" href="tel:0552409773">התקשרו</a></div>
-   <div class="cc"><div><b>איתמר, נייד ווצאפ</b><span>050-2572525</span></div><a class="btn wa" href="https://wa.me/972502572525">ווצאפ</a></div>
+   <div class="cc"><div><b>משרד · שיחה וווצאפ</b><span>055-2409773</span></div><div style="display:flex;gap:8px"><a class="btn ol" href="tel:0552409773">התקשרו</a><a class="btn wa" href="https://wa.me/972552409773">ווצאפ</a></div></div>
+   <div class="cc"><div><b>איתמר, נייד</b><span>050-2572525</span></div><a class="btn ol" href="tel:0502572525">התקשרו</a></div>
   </div>
  </div>
  <form id="f" novalidate>
@@ -266,13 +470,14 @@ textarea{min-height:96px;resize:vertical}
 {
 const ico={key:'<path d="M14 10a4 4 0 1 1-1.2-2.8L21 15v3h-3v-2h-2v-2h-2.2"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.4"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',hand:'<path d="M4 13l4-4 3 2 4-4 5 5-7 7z"/><path d="M8 9V5"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'};
 const S=[
- ['key','השכרה','מחפשים דירה להשכרה? מוצאים, בודקים ומתאמים בשבילכם.',['התאמה לפי אזור, תקציב ודרישות','בדיקה שהדירה באמת פנויה','מו״מ על מחיר ותנאים']],
+ ['key','השכרה','מחפשים דירה להשכרה? מוצאים, בודקים ומתאמים בשבילכם.',['התאמה לפי אזור, תקציב ודרישות','רק דירות רלוונטיות וזמינות','מו״מ על מחיר ותנאים']],
  ['home','מכירה וקנייה','מוכרים או קונים? מחיר נכון, קונים רציניים ותהליך מסודר.',['הערכת מחיר לפי השוק באזור','שיווק מקצועי וסינון קונים','ליווי עד העברת הבעלות']],
  ['tag','שיווק נכסים לבעלים','דירה ריקה עולה כסף. נמצא לה שוכרים טובים, מהר.',['אפשר גם בלי בלעדיות','מאגר לקוחות פעיל ומסונן','מודעה ותמונות ברמה גבוהה']],
  ['chat','ייעוץ','לפני שמחליטים: כמה זה שווה, מה המחיר הנכון ומה לבדוק.',['ניתוח מחירים ומודעות באזור','מה לבדוק בבניין ובדירה','תכנון לוחות זמנים']],
  ['hand','ליווי עד חתימה','חוזה, בטחונות ומסירה. בלי הפתעות ברגע האחרון.',['בדיקת החוזה והתנאים','ערבויות ובטחונות','מסירה מסודרת עם פרוטוקול']],
  ['gear','ניהול נכסים','למי שרוצה הכנסה מהנכס בלי להתעסק בו.',['מציאת שוכרים וחידושי חוזה','מעקב תשלומים','טיפול בתקלות מול בעלי מקצוע']]];
-document.getElementById('svcs').innerHTML=S.map(s=>`<article class="svc"><span class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${ico[s[0]]}</svg></span><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const SK={'השכרה':'rent','מכירה וקנייה':'sale','שיווק נכסים לבעלים':'owners','ייעוץ':'advice','ליווי עד חתימה':'advice','ניהול נכסים':'manage'};
+document.getElementById('svcs').innerHTML=S.map(s=>`<article class="svc" data-svc="${SK[s[1]]||''}" style="cursor:pointer"><span class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${ico[s[0]]}</svg></span><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><span style="margin-top:auto;color:var(--gold2);font-weight:700">לפרטים נוספים ←</span></article>`).join('');
 const A=[
  ['לב העיר','רוטשילד, שינקין, בלפור והבימה. הכל במרחק הליכה.',['לב תל אביב','מרכז העיר','שינקין','רוטשילד','הבימה']],
  ['כרם התימנים ונווה צדק','סמטאות, שוק הכרמל והים במרחק כמה דקות.',['כרם התימנים','נווה צדק','מונטיפיורי','לבונטין']],
@@ -285,15 +490,14 @@ const A=[
 document.getElementById('areaList').innerHTML=A.map(a=>`<div class="ar"><h3>${a[0]}</h3><p>${a[1]}</p><ul>${a[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 const Q=[
  ['אפשר לשווק אצלכם נכס בלי בלעדיות?','כן. אנחנו משווקים נכסים גם בלי בלעדיות, מול מאגר הלקוחות הפעיל שלנו. אם תרצו בהמשך ליווי מלא, נדבר על זה.'],
- ['איך אתם יודעים שהדירה עדיין פנויה?','לפני שאנחנו שולחים דירה ללקוח, אנחנו בודקים שהמודעה עדיין פעילה ושהדירה באמת מוצעת. מה שלא רלוונטי לא מגיע אליכם.'],
+ ['הדירות שאתם שולחים עדיין זמינות?','כן. אליכם מגיעות רק דירות רלוונטיות וזמינות.'],
  ['תוך כמה זמן אפשר למצוא דירה?','זה תלוי באזור, בתקציב ובדרישות. ברוב המקרים דירות מתאימות מתחילות להגיע כבר בימים הראשונים, ואנחנו ממשיכים עד שנמצאת הדירה הנכונה.'],
- ['אתם בודקים גם את החוזה?','כן. אנחנו עוברים על החוזה, על הבטחונות ועל התנאים לפני החתימה, ומסבירים כל סעיף שחשוב לדעת.'],
- ['באילו אזורים אתם עובדים?','במרכז תל אביב, בצפון הישן והחדש, ברמת אביב והסביבה, בצפון־מזרח העיר, בנחלת יצחק וביד אליהו, וביפו. הרשימה המלאה מופיעה למעלה.']];
+ ['אתם בודקים גם את החוזה?','כן. אנחנו עוברים על החוזה, על הבטחונות ועל התנאים לפני החתימה, ומסבירים כל סעיף שחשוב לדעת.']];
 document.getElementById('faqList').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 const f=document.getElementById('f'),sl=document.getElementById('sendLink');
 f.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
  const t=['היי איתמר,',v('fType'),v('fName')&&('שם: '+v('fName')),v('fArea')&&('אזור: '+v('fArea')),v('fBudget')&&('תקציב/מחיר: '+v('fBudget')),v('fMsg')].filter(Boolean).join('\n');
- const url='https://wa.me/972502572525?text='+encodeURIComponent(t);sl.href=url;sl.style.display='inline-flex';try{window.open(url,'_blank')}catch(_){}});
+ const url='https://wa.me/972552409773?text='+encodeURIComponent(t);sl.href=url;sl.style.display='inline-flex';try{window.open(url,'_blank')}catch(_){}});
 const sky=document.getElementById('sky');
 const draw=()=>{const W=sky.clientWidth||1000,H=sky.clientHeight||300;let s=7,r=()=>(s=s*16807%2147483647)/2147483647;
  let g=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e4c6"/><stop offset="1" stop-color="#e9d3a8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/><circle cx="${W*0.18}" cy="${H*0.32}" r="${H*0.16}" fill="#f8efd9"/>`;
