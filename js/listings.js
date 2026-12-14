@@ -39,7 +39,7 @@ const css = `
 @keyframes plIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
 .pl-x{position:absolute;top:10px;inset-inline-end:12px;z-index:3;background:rgba(255,255,255,.9);border:0;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}
 .pl-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;background:#111}
-.pl-gal img{flex:0 0 100%;height:min(56vh,460px);object-fit:cover;scroll-snap-align:center}
+.pl-gal img{flex:0 0 100%;height:min(56vh,460px);object-fit:cover;scroll-snap-align:center}.pl-gal video{flex:0 0 100%;height:min(56vh,460px);object-fit:contain;background:#000;scroll-snap-align:center}.pl-ph video{width:100%;height:100%;object-fit:cover;display:block}.pl-thumbs video{width:100%;height:100%;object-fit:cover}
 .pl-in{padding:20px 22px 22px}
 .pl-in h3{font:800 28px/1.1 Heebo,sans-serif;margin:0 0 6px}
 .pl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -106,8 +106,11 @@ async function upload(files, onp) {
   const out = [];
   for (let i = 0; i < files.length; i++) {
     onp && onp(i, files.length);
-    const b = await shrink(files[i]); const path = `${dir}/${i + 1}.jpg`;
-    const r = await fetch(`${CFG.url}/storage/v1/object/photos/${path}`, { method: 'POST', headers: { ...H(), 'Content-Type': 'image/jpeg', 'x-upsert': 'false' }, body: b });
+    const v = /^video\//.test(files[i].type);
+    const b = v ? files[i] : await shrink(files[i]);
+    const ext = v ? ((files[i].name.match(/\.(mp4|mov|webm|m4v)$/i) || [, 'mp4'])[1].toLowerCase()) : 'jpg';
+    const path = `${dir}/${i + 1}.${ext}`;
+    const r = await fetch(`${CFG.url}/storage/v1/object/photos/${path}`, { method: 'POST', headers: { ...H(), 'Content-Type': v ? (files[i].type || 'video/mp4') : 'image/jpeg', 'x-upsert': 'false' }, body: b });
     if (!r.ok) throw new Error('photo ' + r.status);
     out.push(`${CFG.url}/storage/v1/object/public/photos/${path}`);
   }
@@ -124,15 +127,17 @@ async function del(id, token) {
 function inquiry(id, via) { try { fetch(`${CFG.url}/rest/v1/rpc/log_inquiry`, { method: 'POST', keepalive: true, headers: { ...H(), 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id, p_via: via }) }).catch(() => {}); } catch (e) {} }
 
 /* ---------- views ---------- */
+const isVid = u => /\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(String(u || ''));
+const pics = l => (l.photos || []).filter(u => !isVid(u)), vids = l => (l.photos || []).filter(isVid);
 const title = l => `${esc(l.kind || 'דירה')}${l.rooms ? ' ' + esc(l.rooms) + ' חד׳' : ''} · ${esc(l.area)}`;
-const card = l => `<article class="pl-card" data-l="${l.id}"><div class="pl-ph">${l.photos && l.photos[0] ? `<img loading="lazy" src="${esc(l.photos[0])}" alt="${title(l)}">` : ''}<span class="pl-badge">${l.deal === 'sale' ? 'למכירה' : 'להשכרה'}</span>${l.photos && l.photos.length > 1 ? `<span class="pl-cnt">📷 ${l.photos.length}</span>` : ''}</div>
+const card = l => `<article class="pl-card" data-l="${l.id}"><div class="pl-ph">${pics(l)[0] ? `<img loading="lazy" src="${esc(pics(l)[0])}" alt="${title(l)}">` : (vids(l)[0] ? `<video muted playsinline preload="metadata" src="${esc(vids(l)[0])}#t=0.5"></video>` : '')}<span class="pl-badge">${l.deal === 'sale' ? 'למכירה' : 'להשכרה'}</span>${(l.photos || []).length > 1 || vids(l).length ? `<span class="pl-cnt">${pics(l).length ? '📷 ' + pics(l).length : ''}${vids(l).length ? ' 🎬 ' + vids(l).length : ''}</span>` : ''}</div>
 <div class="pl-b"><span class="a">${title(l)}</span><span class="m">${[l.street && esc(l.street), l.sqm && esc(l.sqm) + ' מ״ר', l.floor && 'קומה ' + esc(l.floor)].filter(Boolean).join(' · ')}</span><span class="p">${nis(l.price)}</span><span class="d">פורסם ${ago(l.created_at)}</span></div></article>`;
 let CACHE = [];
 function openDetail(l) {
   const link = `${CFG.site}/rent.html#l=${l.id}`;
   const wa = `היי, אני מתעניין/ת ב${l.kind || 'דירה'}${l.rooms ? ' ' + l.rooms + ' חד׳' : ''} ב${l.area}${l.street ? ', ' + l.street : ''} (${nis(l.price)}) שראיתי באתר. אפשר פרטים ותיאום צפייה?\n${link}`;
   history.replaceState(null, '', '#l=' + l.id);
-  modal(`${l.photos && l.photos.length ? `<div class="pl-gal">${l.photos.map(p => `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
+  modal(`${l.photos && l.photos.length ? `<div class="pl-gal">${vids(l).concat(pics(l)).map(p => isVid(p) ? `<video controls playsinline preload="metadata" src="${esc(p)}#t=0.5"></video>` : `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
 <div class="pl-in"><h3>${title(l)}</h3><div style="font:800 24px Heebo,sans-serif;color:var(--gold,#b8945a)">${nis(l.price)}${l.deal === 'rent' && l.price ? ' <small style="font-size:15px;color:var(--mut)">לחודש</small>' : ''}</div>
 <div class="pl-chips">${[l.street, l.sqm && l.sqm + ' מ״ר', l.floor && 'קומה ' + l.floor, l.entry && 'כניסה ' + l.entry, ...(l.features || [])].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
 ${l.description ? `<p style="white-space:pre-line;line-height:1.7;margin:8px 0 0">${esc(l.description)}</p>` : ''}
@@ -182,15 +187,15 @@ function openForm(deal) {
 <label>כניסה<input name="entry" maxlength="40" placeholder="מיידית / 1.2"></label>
 <label>מה יש בנכס</label><div class="pl-fx">${FEATS.map(f => `<label><input type="checkbox" name="f" value="${f}">${f}</label>`).join('')}</div>
 <label>תיאור<textarea name="description" rows="3" maxlength="1500" placeholder="כמה מילים על הנכס"></textarea></label>
-<label>תמונות (עד 15)</label><div class="pl-drop" tabindex="0"><b>📷 לחצו להעלאת תמונות</b><span style="font-size:14px;color:var(--mut)">או גררו לכאן</span><input type="file" accept="image/*" multiple hidden></div><div class="pl-thumbs"></div>
+<label>תמונות וסרטונים (עד 15 · עד 3 סרטונים, כל סרטון עד 50MB)</label><div class="pl-drop" tabindex="0"><b>📷🎬 לחצו להעלאת תמונות וסרטונים</b><span style="font-size:14px;color:var(--mut)">או גררו לכאן</span><input type="file" accept="image/*,video/*" multiple hidden></div><div class="pl-thumbs"></div>
 <div class="pl-two"><label>שם *<input name="owner_name" maxlength="60" autocomplete="name" required></label><label>נייד *<input name="owner_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required></label></div>
 <label class="pl-ok"><input type="checkbox" name="consent" checked><span>אני בעל/ת הנכס (או מורשה מטעמו) ומאשר/ת לפריים נדל״ן לפרסם את הנכס באתר ולהציג ולשווק אותו ללקוחותיה, ללא בלעדיות, ללא עלות וללא התחייבות.</span></label>
 <p class="pl-err" hidden></p><button class="pl-go" type="submit">פרסום המודעה ←</button></form>`);
   const f = box.querySelector('form'), inp = box.querySelector('input[type=file]'), drop = box.querySelector('.pl-drop'), th = box.querySelector('.pl-thumbs'), err = box.querySelector('.pl-err'), go = box.querySelector('.pl-go');
   if (deal) f.deal.value = deal;
   let files = [];
-  const drawT = () => { th.innerHTML = files.map((x, i) => `<div><img src="${URL.createObjectURL(x)}" alt=""><button type="button" data-i="${i}">×</button></div>`).join(''); };
-  const add = l => { files = files.concat([...l].filter(x => /^image\//.test(x.type))).slice(0, 15); drawT(); };
+  const drawT = () => { th.innerHTML = files.map((x, i) => `<div>${/^video\//.test(x.type) ? `<video muted src="${URL.createObjectURL(x)}#t=0.5"></video>` : `<img src="${URL.createObjectURL(x)}" alt="">`}<button type="button" data-i="${i}">×</button></div>`).join(''); };
+  const add = l => { let big = 0; const nv = () => files.filter(x => /^video\//.test(x.type)).length; for (const x of l) { if (/^image\//.test(x.type)) files.push(x); else if (/^video\//.test(x.type)) { if (x.size > 50 * 1024 * 1024) big++; else if (nv() < 3) files.push(x); } } files = files.slice(0, 15); drawT(); if (big) alert('סרטון גדול מ-50MB לא נוסף – אפשר לקצר או לשלוח לנו בווצאפ'); };
   drop.onclick = () => inp.click(); inp.onchange = () => { add(inp.files); inp.value = ''; };
   drop.ondragover = e => { e.preventDefault(); }; drop.ondrop = e => { e.preventDefault(); add(e.dataTransfer.files); };
   th.onclick = e => { const b = e.target.closest('[data-i]'); if (b) { files.splice(+b.dataset.i, 1); drawT(); } };
@@ -205,7 +210,7 @@ function openForm(deal) {
     if (!f.consent.checked) return fail('יש לאשר את תנאי הפרסום.');
     go.disabled = true;
     try {
-      const photos = files.length ? await upload(files, (i, n) => go.textContent = `מעלה תמונה ${i + 1} מתוך ${n}…`) : [];
+      const photos = files.length ? await upload(files, (i, n) => go.textContent = `מעלה קובץ ${i + 1} מתוך ${n}…`) : [];
       go.textContent = 'מפרסם…';
       const num = v => v === '' ? null : Number(String(v).replace(/[^\d.]/g, '')) || null;
       const d = { p_deal: f.deal.value, p_kind: f.kind.value, p_area: f.area.value, p_street: f.street.value.trim() || null, p_rooms: num(f.rooms.value), p_sqm: num(f.sqm.value), p_floor: f.floor.value.trim() || null, p_price: num(f.price.value), p_entry: f.entry.value.trim() || null, p_features: [...f.querySelectorAll('[name=f]:checked')].map(x => x.value), p_description: f.description.value.trim() || null, p_owner_name: f.owner_name.value.trim(), p_owner_phone: ph, p_photos: photos, p_consent: true };
