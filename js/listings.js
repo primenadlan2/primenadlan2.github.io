@@ -39,7 +39,7 @@ const css = `
 @keyframes plIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
 .pl-x{position:absolute;top:10px;inset-inline-end:12px;z-index:3;background:rgba(255,255,255,.9);border:0;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}
 .pl-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;background:#111}
-.pl-gal img{flex:0 0 100%;height:min(56vh,460px);object-fit:cover;scroll-snap-align:center}.pl-gal video{flex:0 0 100%;height:min(56vh,460px);object-fit:contain;background:#000;scroll-snap-align:center}.pl-ph video{width:100%;height:100%;object-fit:cover;display:block}.pl-thumbs video{width:100%;height:100%;object-fit:cover}
+.pl-gal img{flex:0 0 100%;height:min(56vh,460px);object-fit:cover;scroll-snap-align:center}.pl-card{position:relative}.pl-edit{position:absolute;top:10px;left:10px;z-index:3;background:#16181d;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:700 14px Heebo,sans-serif;cursor:pointer}.pl-off{opacity:.45}.pl-offb{position:absolute;top:52px;left:10px;z-index:3;background:#b42318;color:#fff;border-radius:999px;padding:4px 10px;font:700 12px Heebo,sans-serif}.pl-adm{display:inline-block;margin:28px 0 0;font-size:13px;color:var(--mut);text-decoration:none}.pl-abar{position:sticky;top:70px;z-index:5;background:#16181d;color:#fff;border-radius:12px;padding:10px 16px;margin:0 0 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font:600 15px Heebo,sans-serif}.pl-abar button{background:#b8945a;color:#16181d;border:0;border-radius:8px;padding:6px 12px;font:700 14px Heebo,sans-serif;cursor:pointer}.pl-gal video{flex:0 0 100%;height:min(56vh,460px);object-fit:contain;background:#000;scroll-snap-align:center}.pl-ph video{width:100%;height:100%;object-fit:cover;display:block}.pl-thumbs video{width:100%;height:100%;object-fit:cover}
 .pl-in{padding:20px 22px 22px}
 .pl-in h3{font:800 28px/1.1 Heebo,sans-serif;margin:0 0 6px}
 .pl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -124,6 +124,14 @@ async function del(id, token) {
   const r = await fetch(`${CFG.url}/rest/v1/rpc/delete_listing`, { method: 'POST', headers: { ...H(), 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id, p_token: token }) });
   return r.ok && (await r.json()) === true;
 }
+async function rpc(fn, body) {
+  const r = await fetch(`${CFG.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { ...H(), 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  const t = await r.text(); if (!r.ok) throw new Error(/locked/.test(t) ? 'locked' : /bad pin/.test(t) ? 'bad pin' : t.slice(0, 160)); return t ? JSON.parse(t) : null;
+}
+const PINK = 'pl-admin-pin';
+const getPin = () => { try { return sessionStorage.getItem(PINK) || localStorage.getItem(PINK) || ''; } catch (e) { return ''; } };
+const setPin = (v, keep) => { try { sessionStorage.setItem(PINK, v); if (keep) localStorage.setItem(PINK, v); } catch (e) {} };
+const dropPin = () => { try { sessionStorage.removeItem(PINK); localStorage.removeItem(PINK); } catch (e) {} };
 function inquiry(id, via) { try { fetch(`${CFG.url}/rest/v1/rpc/log_inquiry`, { method: 'POST', keepalive: true, headers: { ...H(), 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id, p_via: via }) }).catch(() => {}); } catch (e) {} }
 
 /* ---------- views ---------- */
@@ -146,8 +154,46 @@ ${l.description ? `<p style="white-space:pre-line;line-height:1.7;margin:8px 0 0
 <a class="pl-pri" data-n="wa" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(wa)}">💬 שליחת הודעה</a></div></div>`);
   md.querySelectorAll('[data-n]').forEach(a => a.addEventListener('click', () => inquiry(l.id, a.dataset.n)));
 }
-function bind(root) { root.addEventListener('click', e => { const c = e.target.closest('[data-l]'); if (c) { const l = CACHE.find(x => x.id === c.dataset.l); l && openDetail(l); } }); }
+function bind(root) { root.addEventListener('click', e => { const ed = e.target.closest('[data-e]'); if (ed) { e.stopPropagation(); const l = CACHE.find(x => x.id === ed.dataset.e); l && openEdit(l); return; } const c = e.target.closest('[data-l]'); if (c) { const l = CACHE.find(x => x.id === c.dataset.l); l && openDetail(l); } }); }
 
+async function openLogin() {
+  let isSet = true; try { isSet = await rpc('admin_status'); } catch (e) {}
+  modal(`<div class="pl-in"><h3>${isSet ? '🔒 כניסה לניהול' : '🔒 בחירת קוד ניהול'}</h3>
+<p style="color:var(--mut);margin:4px 0 12px">${isSet ? 'הקלידו את הקוד הסודי (4 ספרות)' : 'בחרו קוד סודי של 4 ספרות. הקוד נשמר פעם אחת ולא ניתן לבחור אותו שוב מכאן.'}</p>
+<form class="pl-f"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required style="font-size:28px;letter-spacing:10px;text-align:center;max-width:220px">
+<label class="pl-ok" style="margin-top:10px"><input type="checkbox" name="keep"><span>לזכור אותי במכשיר הזה</span></label>
+<p class="pl-err" hidden></p><button class="pl-go" type="submit">${isSet ? 'כניסה' : 'שמירת הקוד'}</button></form></div>`);
+  const f = md.querySelector('form'), err = md.querySelector('.pl-err'); f.pin.focus();
+  f.onsubmit = async e => { e.preventDefault(); err.hidden = true; const p = f.pin.value.trim();
+    if (!/^\d{4}$/.test(p)) { err.textContent = 'הקוד צריך להיות 4 ספרות'; err.hidden = false; return; }
+    try {
+      if (!isSet) { const ok = await rpc('admin_set_pin', { p_pin: p }); if (!ok) { err.textContent = 'כבר נקבע קוד – הקלידו אותו'; err.hidden = false; isSet = true; return; } }
+      const ok = await rpc('admin_check', { p_pin: p });
+      if (!ok) { err.textContent = 'קוד שגוי'; err.hidden = false; return; }
+      setPin(p, f.keep.checked); location.hash = ''; location.reload();
+    } catch (x) { err.textContent = String(x.message) === 'locked' ? 'יותר מדי ניסיונות. נסו שוב בעוד 15 דקות.' : 'שגיאה – נסו שוב'; err.hidden = false; }
+  };
+}
+function openEdit(l) {
+  const v = x => x == null ? '' : esc(String(x));
+  modal(`<div class="pl-in"><h3>✏️ עריכת מודעה · ${title(l)}</h3>
+<form class="pl-f">
+<div class="pl-two"><label>מחיר ₪<input name="price" inputmode="numeric" value="${v(l.price)}"></label><label>סוג עסקה<select name="deal"><option value="rent">להשכרה</option><option value="sale">למכירה</option></select></label></div>
+<div class="pl-two"><label>חדרים<input name="rooms" inputmode="decimal" value="${v(l.rooms)}"></label><label>מ״ר<input name="sqm" inputmode="numeric" value="${v(l.sqm)}"></label></div>
+<div class="pl-two"><label>קומה<input name="floor" value="${v(l.floor)}"></label><label>כניסה<input name="entry" value="${v(l.entry)}"></label></div>
+<div class="pl-two"><label>אזור<select name="area">${AREAS.map(a => `<option${a === l.area ? ' selected' : ''}>${a}</option>`).join('')}${AREAS.includes(l.area) ? '' : `<option selected>${v(l.area)}</option>`}</select></label><label>רחוב (מוצג באתר)<input name="street" value="${v(l.street)}"></label></div>
+<label>תיאור<textarea name="description" rows="8">${v(l.description)}</textarea></label>
+<label class="pl-ok"><input type="checkbox" name="active"${l.active === false ? '' : ' checked'}><span>המודעה מוצגת באתר (להסרה – להוריד את הסימון)</span></label>
+<p class="pl-err" hidden></p><button class="pl-go" type="submit">שמירה</button></form></div>`);
+  const f = md.querySelector('form'), err = md.querySelector('.pl-err'), go = md.querySelector('.pl-go'); f.deal.value = l.deal || 'rent';
+  const n = x => { x = String(x).replace(/[^\d.]/g, ''); return x === '' ? null : Number(x); };
+  f.onsubmit = async e => { e.preventDefault(); err.hidden = true; go.disabled = true; go.textContent = 'שומר…';
+    try {
+      const ok = await rpc('admin_update_listing', { p_pin: getPin(), p_id: l.id, p_deal: f.deal.value, p_area: f.area.value, p_street: f.street.value.trim(), p_rooms: n(f.rooms.value), p_sqm: n(f.sqm.value) == null ? null : Math.round(n(f.sqm.value)), p_floor: f.floor.value.trim(), p_price: n(f.price.value) == null ? null : Math.round(n(f.price.value)), p_entry: f.entry.value.trim(), p_description: f.description.value.trim(), p_active: f.active.checked });
+      if (!ok) throw new Error('bad pin'); go.textContent = '✓ נשמר'; setTimeout(() => location.reload(), 600);
+    } catch (x) { err.textContent = String(x.message) === 'bad pin' ? 'הקוד כבר לא תקף – היכנסו שוב' : 'השמירה נכשלה – נסו שוב'; err.hidden = false; go.disabled = false; go.textContent = 'שמירה'; if (String(x.message) === 'bad pin') dropPin(); }
+  };
+}
 async function mountPreview(el, n = 6) {
   bind(el);
   try { const L = await list(n); CACHE = CACHE.concat(L);
@@ -157,7 +203,11 @@ async function mountPreview(el, n = 6) {
 async function mountBoard(el, filtersEl) {
   bind(el);
   let L = [];
-  try { L = await list(500); CACHE = L; } catch (e) { el.innerHTML = `<div class="pl-empty">לא הצלחנו לטעון את המודעות כרגע.</div>`; return; }
+  const ADM = !!getPin();
+  try { if (ADM) { try { L = await rpc('admin_list', { p_pin: getPin() }); if (!L || !L.length) throw 0; } catch (e) { dropPin(); L = await list(500); } } else L = await list(500); CACHE = L; } catch (e) { el.innerHTML = `<div class="pl-empty">לא הצלחנו לטעון את המודעות כרגע.</div>`; return; }
+  const isAdm = ADM && !!getPin();
+  if (!el.parentNode.querySelector('.pl-adm')) { const a = document.createElement('a'); a.href = '#admin'; a.className = 'pl-adm'; a.textContent = isAdm ? '🔓 יציאה ממצב ניהול' : '🔒 ניהול'; a.onclick = e => { e.preventDefault(); if (isAdm) { dropPin(); location.hash = ''; location.reload(); } else openLogin(); }; el.after(a); }
+  if (isAdm && !el.parentNode.querySelector('.pl-abar')) { const b = document.createElement('div'); b.className = 'pl-abar'; b.innerHTML = `<span>🔓 מצב ניהול – לחצו "עריכה" על מודעה כדי לשנות מחיר ופרטים</span><button type="button">יציאה</button>`; b.querySelector('button').onclick = () => { dropPin(); location.reload(); }; el.before(b); }
   const areasHere = [...new Set(L.map(l => l.area))];
   filtersEl.innerHTML = `<select id="fd"><option value="">השכרה ומכירה</option><option value="rent">להשכרה</option><option value="sale">למכירה</option></select>
 <select id="fa"><option value="">כל האזורים</option>${AREAS.filter(a => areasHere.includes(a)).map(a => `<option>${a}</option>`).join('')}</select>
@@ -168,10 +218,12 @@ async function mountBoard(el, filtersEl) {
     const F = L.filter(l => (!d || l.deal === d) && (!a || l.area === a) && (!r || (r === '4' ? l.rooms >= 4 : Math.floor(l.rooms || 0) === +r)) && (!p || !l.price || l.price <= p));
     if (!L.length) { el.innerHTML = `<div class="pl-empty">עוד אין כאן מודעות. היו הראשונים לפרסם נכס, בחינם.</div>`; return; }
     if (!F.length) { el.innerHTML = `<div class="pl-empty">אין כרגע מודעות שמתאימות לסינון.</div>`; return; }
-    if (a) { el.innerHTML = `<div class="pl-grid">${F.map(card).join('')}</div>`; return; }
+    if (a) { el.innerHTML = `<div class="pl-grid">${F.map(card).join('')}</div>`; deco(); return; }
     const by = {}; F.forEach(l => (by[l.area] = by[l.area] || []).push(l));
-    el.innerHTML = Object.keys(by).sort((x, y) => AREAS.indexOf(x) - AREAS.indexOf(y)).map(k => `<h3 style="font:800 26px Heebo,sans-serif;margin:30px 0 14px">${esc(k)} <small style="font-size:15px;color:var(--mut)">${by[k].length} מודעות</small></h3><div class="pl-grid">${by[k].map(card).join('')}</div>`).join('');
+    el.innerHTML = Object.keys(by).sort((x, y) => AREAS.indexOf(x) - AREAS.indexOf(y)).map(k => `<h3 style="font:800 26px Heebo,sans-serif;margin:30px 0 14px">${esc(k)} <small style="font-size:15px;color:var(--mut)">${by[k].length} מודעות</small></h3><div class="pl-grid">${by[k].map(card).join('')}</div>`).join(''); deco();
   };
+  const deco = () => { if (!isAdm) return; el.querySelectorAll('.pl-card').forEach(c => { const l = L.find(x => x.id === c.dataset.l); if (!l) return; c.insertAdjacentHTML('afterbegin', `<button type="button" class="pl-edit" data-e="${l.id}">✏️ עריכה</button>${l.active === false ? '<span class="pl-offb">מוסתרת מהאתר</span>' : ''}`); if (l.active === false) c.querySelector('.pl-ph').classList.add('pl-off'); }); };
+  if (location.hash === '#admin' && !isAdm) openLogin();
   filtersEl.addEventListener('input', draw); draw();
   const m = location.hash.match(/^#l=([0-9a-f-]{36})/); if (m) { const l = L.find(x => x.id === m[1]); l && openDetail(l); }
 }
