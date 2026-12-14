@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /c/
 Disallow: /d/
+Sitemap: https://primenadlan2.github.io/sitemap.xml
