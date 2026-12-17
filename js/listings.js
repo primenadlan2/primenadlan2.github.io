@@ -142,7 +142,9 @@ const card = l => `<article class="pl-card" data-l="${l.id}"><div class="pl-ph">
 <div class="pl-b"><span class="a">${title(l)}</span><span class="m">${[l.street && esc(l.street), l.sqm && esc(l.sqm) + ' מ״ר', l.floor && 'קומה ' + esc(l.floor)].filter(Boolean).join(' · ')}</span><span class="p">${nis(l.price)}</span><span class="d">פורסם ${ago(l.created_at)}</span></div></article>`;
 let CACHE = [];
 function openDetail(l) {
-  const link = `${CFG.site}/rent.html#l=${l.id}`;
+  const pg = window.NPAGES && window.NPAGES[l.id];
+  const link = pg ? `${CFG.site}/n/${pg}.html` : `${CFG.site}/rent.html#l=${l.id}`;
+  window.pnTrack && pnTrack('listing', l.id.slice(0, 8));
   const wa = `היי, אני מתעניין/ת ב${l.kind || 'דירה'}${l.rooms ? ' ' + l.rooms + ' חד׳' : ''} ב${l.area}${l.street ? ', ' + l.street : ''} (${nis(l.price)}) שראיתי באתר. אפשר פרטים ותיאום צפייה?\n${link}`;
   history.replaceState(null, '', '#l=' + l.id);
   modal(`${l.photos && l.photos.length ? `<div class="pl-gal">${vids(l).concat(pics(l)).map(p => isVid(p) ? `<video controls playsinline preload="metadata" src="${esc(p)}#t=0.5"></video>` : `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
@@ -151,6 +153,7 @@ function openDetail(l) {
 ${l.description ? `<p style="white-space:pre-line;line-height:1.7;margin:8px 0 0">${esc(l.description)}</p>` : ''}
 <p style="font-size:13px;color:var(--mut);margin:12px 0 0">פורסם ${ago(l.created_at)}</p>
 <div class="pl-acts"><a class="pl-own" data-n="call" href="tel:${CFG.tel}">📞 לפרטים ותיאום צפייה</a>
+${pg ? `<a class="pl-own" href="/n/${pg}.html">עמוד הנכס לשיתוף ↗</a>` : ''}
 <a class="pl-pri" data-n="wa" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(wa)}">💬 שליחת הודעה</a></div></div>`);
   md.querySelectorAll('[data-n]').forEach(a => a.addEventListener('click', () => inquiry(l.id, a.dataset.n)));
 }
