@@ -135,13 +135,20 @@ a{color:inherit}
 .bc.b .go{background:#16181d;color:#fff}
 .bc .free{position:absolute;inset-inline-end:22px;top:22px;background:#16181d;color:var(--gold2);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;transform:rotate(-6deg)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-.tile{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,#1f2229,#16181d);border:1px solid rgba(217,191,140,.28);border-radius:16px;padding:16px 18px;cursor:pointer;font:inherit;color:#f3efe6;text-align:start;transition:border-color .2s,transform .2s,box-shadow .2s}
-.tile:hover{border-color:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
-.tile b{color:var(--gold2)}
-.tile .e{font-size:26px;line-height:1}
-.tile b{display:block;font-size:16px}
-.tile small{color:#b9b4a8;font-size:13px}
+.tile{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px;cursor:pointer;font:inherit;color:var(--ink);text-align:start;transition:border-color .18s,background .18s,transform .18s}
+.tile:hover{border-color:var(--gold);transform:translateY(-1px)}
+.tile:active{transform:none}
+.tile .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:light-dark(#f4ede0,#2a2620);color:light-dark(#8a6a33,#d9bf8c)}
+.tile .ic svg{width:22px;height:22px}
+.tile .tx{flex:1;min-width:0}
+.tile b{display:block;font-size:16px;font-weight:700;color:var(--ink);line-height:1.3}
+.tile small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px;line-height:1.35}
+.tile .tar{flex:none;width:18px;height:18px;color:var(--mut);opacity:.6;transition:transform .18s,opacity .18s}
+.tile:hover .tar{opacity:1;transform:translateX(-3px);color:var(--gold)}
+svg.si{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.tile .tar{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:900px){.big2{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tiles{grid-template-columns:1fr;gap:8px}.tile{padding:13px 14px}.tile .ic{width:40px;height:40px}}
 /* modal */
 .md{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.55);display:none;align-items:center;justify-content:center;padding:16px}
 .md.on{display:flex}
@@ -158,10 +165,17 @@ a{color:inherit}
 .mb .fx label{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;color:var(--ink);cursor:pointer}
 .mb .ok{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fbf3e2,#23262c);border-radius:12px;padding:12px;color:var(--ink);font-weight:500}
 .mb .ok input{margin-top:4px;width:18px;height:18px}
-.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
-.ch a,.ch button{display:grid;place-items:center;gap:4px;padding:14px 8px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
-.ch .w{background:#1fb85a;color:#fff}.ch .m{background:#2563eb;color:#fff}.ch .c{background:#16181d;color:#fff}
-.ch span{font-size:24px}
+.ch{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:8px}
+.ch a,.ch button{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 12px;border-radius:12px;font-weight:600;font-size:15.5px;letter-spacing:.01em;text-decoration:none;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s,transform .15s}
+.ch a:active{transform:scale(.98)}
+.ch .w{background:#16181d;color:#fff;border:1px solid #16181d}
+.ch .w:hover{background:#2a2d35}
+.ch .m,.ch .c{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ch .m:hover,.ch .c:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.ch span{display:inline-flex}
+.ch .si{width:19px;height:19px;stroke-width:1.6}
+.ch .w .si{color:#3ddc84}
+@media(max-width:420px){.ch{grid-template-columns:1fr 1fr}.ch .w{grid-column:1/-1}}
 .hint{font-size:13px;color:var(--mut);margin:4px 0 0}
 
 .pop{position:absolute;z-index:45;width:min(760px,calc(100vw - 24px));background:#16181d;color:#f3efe6;border:1px solid rgba(217,191,140,.35);border-radius:18px;padding:20px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top center;transition:opacity .28s ease,transform .32s cubic-bezier(.2,.7,.2,1);pointer-events:none}
@@ -177,6 +191,7 @@ a{color:inherit}
 .pop .rw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pop .rw a{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;color:#f3efe6;border:1px solid rgba(255,255,255,.14);transition:background .2s,border-color .2s}
 .pop .rw a:hover{background:rgba(217,191,140,.14);border-color:var(--gold2)}
+.pop .rw .si{width:17px;height:17px;stroke-width:1.6;color:var(--gold2)}
 .pop .pg{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
 .pop .pg>div:last-child{border-inline-start:1px solid rgba(217,191,140,.22);padding-inline-start:22px}
 .pop .pg p{margin:0}
@@ -188,8 +203,9 @@ a{color:inherit}
 /* sticky mobile bar */
 .sbar{display:none}
 @media(max-width:760px){.sbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;inset-inline:0;bottom:0;z-index:40;background:#16181d;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
- .sbar a{display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;text-decoration:none;font-weight:800;padding:11px 6px;border-radius:12px;font-size:15px}
- .sbar .w{background:#1fb85a}.sbar .m{background:#2563eb}.sbar .c{background:#2f3340}
+ .sbar a{display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;text-decoration:none;font-weight:600;height:46px;border-radius:11px;font-size:15px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+ .sbar .si{width:18px;height:18px;stroke-width:1.6}
+ .sbar .w{background:#f3efe6;color:#16181d;border-color:#f3efe6}.sbar .w .si{color:#1f9d55}
  body{padding-bottom:70px}}
 </style>
 <section class="band qk" id="quick"><div class="in">
@@ -198,22 +214,22 @@ a{color:inherit}
   <button class="bc b" data-publish=""><span class="free">בחינם</span><span class="k">רוצים לפרסם נכס?</span><h3>מעלים נכס להשכרה<br>או למכירה. בחינם.</h3><p>ממלאים פרטים בדקה, והנכס עולה ללוח הנכסים באתר, מול הקהל הרחב. בנוסף, אנחנו מציגים אותו ללקוחות שלנו שמחפשים בדיוק כזה. בלי בלעדיות ובלי התחייבות.</p><span class="go">פרסום נכס בחינם ←</span></button>
  </div>
  <div class="tiles">
-  <button class="tile" data-act="tour"><span class="e">📅</span><span><b>תיאום צפייה</b><small>בדירה שראיתם אצלנו</small></span></button>
-  <button class="tile" data-act="value"><span class="e">💰</span><span><b>כמה שווה הנכס שלי?</b><small>הערכת מחיר חינם</small></span></button>
-  <button class="tile" data-act="buy"><span class="e">🏡</span><span><b>מחפשים לקנות</b><small>דירה או בית</small></span></button>
-  <button class="tile" data-act="manage"><span class="e">🧾</span><span><b>ניהול נכס</b><small>בלי כאב ראש</small></span></button>
-  <button class="tile" data-act="contract"><span class="e">✍️</span><span><b>בדיקת חוזה</b><small>לפני שחותמים</small></span></button>
-  <button class="tile" data-act="lux"><span class="e">✨</span><span><b>נכסי יוקרה</b><small>פנטהאוז, וילה, דירת גן</small></span></button>
-  <button class="tile" data-act="callback"><span class="e">📞</span><span><b>שתחזרו אליי</b><small>בזמן שנוח לי</small></span></button>
-  <button class="tile" data-act="other"><span class="e">💬</span><span><b>שאלה אחרת</b><small>כל דבר שעולה לכם</small></span></button>
+  <button class="tile" data-act="tour"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span><span class="tx"><b>תיאום צפייה</b><small>בדירה שראיתם אצלנו</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+  <button class="tile" data-act="value"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="m7.5 15 3.5-3.5 3 3 5-5.5"/><path d="M15.5 9H19v3.5"/></svg></span><span class="tx"><b>כמה שווה הנכס שלי?</b><small>הערכת מחיר חינם</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+  <button class="tile" data-act="buy"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20H11"/><circle cx="16.5" cy="16" r="3"/><path d="m21 20.5-2.3-2.3"/></svg></span><span class="tx"><b>מחפשים לקנות</b><small>דירה או בית</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+  <button class="tile" data-act="manage"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></span><span class="tx"><b>ניהול נכס</b><small>בלי כאב ראש</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+  <button class="tile" data-act="contract"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4"/></svg></span><span class="tx"><b>בדיקת חוזה</b><small>לפני שחותמים</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+  <button class="tile" data-act="lux"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18"/><path d="m9.5 4-2 5 4.5 11 4.5-11-2-5"/></svg></span><span class="tx"><b>נכסי יוקרה</b><small>פנטהאוז, וילה, דירת גן</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+  <button class="tile" data-act="callback"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h2.6l1.6 4.2-2 1.4a10.5 10.5 0 0 0 6.5 6.5l1.4-2 4.2 1.6v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/><path d="M14.5 3.5a6 6 0 0 1 6 6M14.5 7a2.5 2.5 0 0 1 2.5 2.5"/></svg></span><span class="tx"><b>שתחזרו אליי</b><small>בזמן שנוח לי</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+  <button class="tile" data-act="other"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-5A8 8 0 1 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg></span><span class="tx"><b>שאלה אחרת</b><small>כל דבר שעולה לכם</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
  </div>
 </div></section>
 
 <div class="md" id="md" role="dialog" aria-modal="true"><div class="mb" id="mbx"></div></div>
 <nav class="sbar" aria-label="יצירת קשר מהירה">
- <a class="w" href="https://wa.me/972552409773">💬 ווצאפ</a>
- <a class="m" href="sms:0552409773">✉️ SMS</a>
- <a class="c" href="tel:0552409773">📞 חיוג</a>
+ <a class="w" href="https://wa.me/972552409773"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-5A8 8 0 1 1 20.5 11.5z"/></svg>ווצאפ</a>
+ <a class="m" href="sms:0552409773"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>SMS</a>
+ <a class="c" href="tel:0552409773"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h2.6l1.6 4.2-2 1.4a10.5 10.5 0 0 0 6.5 6.5l1.4-2 4.2 1.6v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>חיוג</a>
 </nav>
 <script>
 (()=>{
@@ -221,7 +237,7 @@ const WA='972552409773',SMS='0552409773',TEL='0552409773';
 const md=document.getElementById('md'),box=document.getElementById('mbx');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const smsHref=t=>'sms:'+SMS+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);
-const chooser=t=>`<div class="ch"><a class="w" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}"><span>💬</span>ווצאפ</a><a class="m" href="${smsHref(t)}"><span>✉️</span>SMS</a><a class="c" href="tel:${TEL}"><span>📞</span>חיוג</a></div>`;
+const chooser=t=>`<div class="ch"><a class="w" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}"><span><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-5A8 8 0 1 1 20.5 11.5z"/></svg></span>ווצאפ</a><a class="m" href="${smsHref(t)}"><span><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>SMS</a><a class="c" href="tel:${TEL}"><span><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h2.6l1.6 4.2-2 1.4a10.5 10.5 0 0 0 6.5 6.5l1.4-2 4.2 1.6v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg></span>חיוג</a></div>`;
 const open=h=>{box.innerHTML='<button class="mx" aria-label="סגירה">×</button>'+h;md.classList.add('on');document.body.style.overflow='hidden'};
 const close=()=>{md.classList.remove('on');document.body.style.overflow=''};
 md.addEventListener('click',e=>{if(e.target===md||e.target.classList.contains('mx'))close()});
@@ -281,7 +297,7 @@ const popClose=()=>{if(POP){const p=POP;p.classList.remove('on');setTimeout(()=>
 const svcOpen=(k,el)=>{const s=SVC[k];if(!s)return;if(POPK===el){popClose();return}popClose();
  const t=encodeURIComponent(s[4]);const p=document.createElement('div');p.className='pop';p.setAttribute('role','dialog');
  const extra=k==='owners'?'<button type="button" class="cta" data-publish="">פרסום הנכס שלי בחינם ←</button>':k==='rent'?'<button type="button" class="cta" data-open="seek">ספרו לנו מה אתם מחפשים ←</button>':'';
- p.innerHTML=`<button class="x" aria-label="סגירה">×</button><div class="pg"><div><p class="ey">${esc(s[0])}</p><h4>${esc(s[1])}</h4><p>${esc(s[2])}</p></div><div><ul>${s[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pb${extra?' two2':''}">${extra.replace('margin-bottom:10px','')}<div class="rw"><a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${t}">💬 ווצאפ</a><a href="${smsHref(s[4])}">✉️ SMS</a><a href="tel:${TEL}">📞 חיוג</a></div></div>`;
+ p.innerHTML=`<button class="x" aria-label="סגירה">×</button><div class="pg"><div><p class="ey">${esc(s[0])}</p><h4>${esc(s[1])}</h4><p>${esc(s[2])}</p></div><div><ul>${s[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pb${extra?' two2':''}">${extra.replace('margin-bottom:10px','')}<div class="rw"><a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${t}"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-5A8 8 0 1 1 20.5 11.5z"/></svg>ווצאפ</a><a href="${smsHref(s[4])}"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>SMS</a><a href="tel:${TEL}"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h2.6l1.6 4.2-2 1.4a10.5 10.5 0 0 0 6.5 6.5l1.4-2 4.2 1.6v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>חיוג</a></div></div>`;
  document.body.appendChild(p);const r=el.getBoundingClientRect(),W=p.offsetWidth;
  let left=r.left+r.width/2-W/2+scrollX;left=Math.max(12+scrollX,Math.min(left,scrollX+document.documentElement.clientWidth-W-12));
  p.style.left=left+'px';p.style.top=(r.bottom+scrollY+12)+'px';
@@ -290,7 +306,7 @@ const svcOpen=(k,el)=>{const s=SVC[k];if(!s)return;if(POPK===el){popClose();retu
  p.querySelector('.x').onclick=popClose;p.querySelector('[data-open]')&&p.querySelector('[data-open]').addEventListener('click',popClose)};
 document.addEventListener('click',e=>{if(POP&&!POP.contains(e.target)&&!e.target.closest('[data-svc]'))popClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape')popClose()});
-addEventListener('resize',popClose);
+let PW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-PW)>40){PW=innerWidth;popClose()}});
 document.addEventListener('click',e=>{const sv=e.target.closest('[data-svc]');if(sv&&sv.closest('.chips')){e.preventDefault();const sec=document.getElementById('services');sec&&sec.scrollIntoView({behavior:'smooth',block:'start'});const c=document.querySelector('#svcs [data-svc="'+sv.dataset.svc+'"]');if(c){c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}return}if(sv){e.preventDefault();svcOpen(sv.dataset.svc,sv);return}
  const o=e.target.closest('[data-open]'),a=e.target.closest('[data-act]');
  if(o){e.preventDefault();o.dataset.open==='seek'?seekForm():listForm()}
@@ -416,10 +432,12 @@ document.addEventListener('click',e=>{const sv=e.target.closest('[data-svc]');if
 
 <style>
 .areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
-.ar{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.ar{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color .18s,transform .18s}
+.ar:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));transform:translateY(-2px)}
+.ar h3{margin:0;font-size:18px}
 .ar p{margin:0;color:var(--mut);font-size:15.5px}
 .ar ul{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:0;list-style:none}
-.ar li{font-size:14px;background:color-mix(in srgb,var(--gold) 16%,transparent);border-radius:999px;padding:3px 10px}
+.ar li{font-size:13.5px;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);color:var(--ink);border-radius:999px;padding:3px 11px}
 @media(max-width:1000px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.areas{grid-template-columns:minmax(0,1fr)}}
 </style>
