@@ -384,12 +384,15 @@ document.addEventListener('click',e=>{const sv=e.target.closest('[data-svc]');if
 .ticks li::before{content:"";width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2316181d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .side .btn{align-self:flex-start;margin-top:auto}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.side{scroll-margin-top:110px;transition:box-shadow .3s,border-color .3s}
+.side:target{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 45%,transparent),0 12px 30px rgba(0,0,0,.08);animation:pick 1.4s ease}
+@keyframes pick{0%{transform:scale(1)}25%{transform:scale(1.015)}100%{transform:scale(1)}}
 </style>
-<section class="band" id="tenants"><div class="in">
+<section class="band" id="why"><div class="in">
  <h2>למה לפנות אלינו</h2>
  <p class="sub">בשוק המהיר של תל אביב, מי שמגיע ראשון סוגר. זה מה שאנחנו עושים בשבילכם.</p>
  <div class="two">
-  <div class="side">
+  <div class="side" id="tenants">
    <h3>לשוכרים ולקונים</h3>
    <ul class="ticks">
     <li>מבחר רחב של נכסים, לפני כולם</li>
