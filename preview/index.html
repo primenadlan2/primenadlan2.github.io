@@ -265,12 +265,12 @@ function seekForm(){open(`<style>.hg{border:1px solid var(--line);border-radius:
 <label>חובה בשבילי</label><div class="fx">${SFEATS.map(f=>`<label><input type="checkbox" name="f" value="${f}">${f}</label>`).join('')}</div>
 <label>נחמד אם יש</label><div class="fx">${SFEATS.map(f=>`<label><input type="checkbox" name="g" value="${f}">${f}</label>`).join('')}</div>
 <label>עוד משהו<textarea name="m" rows="2"></textarea></label>
-<label class="ok"><input type="checkbox" name="ok" checked><span>אני מאשר/ת שפריים נדל״ן תשמור את הפרטים ותחזור אליי עם דירות מתאימות.</span></label>
+<label class="ok"><input type="checkbox" name="ok" required><span>אני מאשר/ת לפריים נדל״ן לשמור את הפרטים ולפנות אליי בווצאפ, בטלפון או ב-SMS עם דירות מתאימות. אפשר לבקש הסרה בכל עת. <a href="/preview/privacy.html" target="_blank">מדיניות פרטיות</a></span></label>
 <p class="hint">איך לשלוח?</p><div id="sch"></div></form>`);
  const f=document.getElementById('sf');
  f.querySelectorAll('input[data-g]').forEach(a=>a.addEventListener('change',()=>{f.querySelectorAll('input[data-gg="'+a.dataset.g+'"]').forEach(x=>x.checked=a.checked);upd()}));
  const lab=v=>{for(const[,L]of HGROUPS)for(const h of L){const[x,l]=hv(h);if(x===v)return l}return v};
- const upd=()=>{const d=new FormData(f);const t=['היי איתמר, אני מחפש/ת דירה להשכרה 🏠',d.get('n')&&'שם: '+d.get('n'),d.get('p')&&'טלפון: '+d.get('p'),d.getAll('a').length&&'אזורים: '+d.getAll('a').map(lab).join(', '),d.get('b')&&'תקציב עד: '+d.get('b')+' ₪','חדרים: '+d.get('r'),d.get('e')&&'כניסה: '+d.get('e'),d.getAll('f').length&&'חובה: '+d.getAll('f').join(', '),d.getAll('g').length&&'נחמד אם יש: '+d.getAll('g').join(', '),d.get('m')].filter(Boolean).join('\n');document.getElementById('sch').innerHTML=chooser(t)};
+ const upd=()=>{const d=new FormData(f);const t=['היי איתמר, אני מחפש/ת דירה להשכרה 🏠',d.get('n')&&'שם: '+d.get('n'),d.get('p')&&'טלפון: '+d.get('p'),d.getAll('a').length&&'אזורים: '+d.getAll('a').map(lab).join(', '),d.get('b')&&'תקציב עד: '+d.get('b')+' ₪','חדרים: '+d.get('r'),d.get('e')&&'כניסה: '+d.get('e'),d.getAll('f').length&&'חובה: '+d.getAll('f').join(', '),d.getAll('g').length&&'נחמד אם יש: '+d.getAll('g').join(', '),d.get('m')].filter(Boolean).join('\n');document.getElementById('sch').innerHTML=d.get('ok')?chooser(t):'<p style="color:#b42318;font-weight:700;margin:6px 0">כדי לשלוח, סמנו את תיבת האישור למעלה.</p>'};
  let sent=false;document.getElementById('sch').addEventListener('click',()=>{const d=new FormData(f);if(sent||!d.get('ok'))return;const ph=(d.get('p')||'').replace(/\D/g,'');if(!/^(972|0)5\d{8}$/.test(ph)||(d.get('n')||'').trim().length<2)return;sent=true;const[r1,r2]=d.get('r').split('-').map(Number);const b=parseInt((d.get('b')||'').replace(/\D/g,''))||null;
  try{fetch('https://wvcfwcxoipbuvkjwhmvk.supabase.co/rest/v1/rpc/submit_request',{method:'POST',keepalive:true,headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2Y2Z3Y3hvaXBidXZrandobXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MTQ2MjUsImV4cCI6MjExMjM5MDYyNX0.RW8MlP1WIjIqf1IA_e7RcVRArp56ePENaDQYs0J4AsY',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2Y2Z3Y3hvaXBidXZrandobXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MTQ2MjUsImV4cCI6MjExMjM5MDYyNX0.RW8MlP1WIjIqf1IA_e7RcVRArp56ePENaDQYs0J4AsY','Content-Type':'application/json'},body:JSON.stringify({p_name:d.get('n').trim(),p_phone:ph,p_rooms_min:r1,p_rooms_max:r2,p_budget:b,p_hoods:d.getAll('a'),p_must:d.getAll('f'),p_nice:d.getAll('g'),p_entry:d.get('e')||null,p_notes:d.get('m')||null,p_consent:true})})}catch(e){}try{const s=document.getElementById('sch');s.insertAdjacentHTML('afterend','<div class="sok" role="status"><b>✓ הבקשה נקלטה, תודה!</b><br>ברגע שתיכנס דירה שמתאימה למה שביקשת, נשלח לך אותה בווצאפ. אפשר לעדכן אותנו בכל שלב אם משהו משתנה.</div>');window.pnTrack&&pnTrack('form')}catch(e){}});
  f.addEventListener('input',upd);upd()}
@@ -284,9 +284,9 @@ function listForm(){open(`<h3>פרסום נכס בחינם</h3><p class="s">ממ
 <label>מה יש בנכס</label><div class="fx">${FEATS.map(f=>`<label><input type="checkbox" name="f" value="${f}">${f}</label>`).join('')}</div>
 <div class="two"><label>שם בעל הנכס<input name="n" autocomplete="name"></label><label>טלפון<input name="ph" type="tel" autocomplete="tel"></label></div>
 <label>תיאור קצר<textarea name="d" rows="2"></textarea></label>
-<label class="ok"><input type="checkbox" name="ok" checked><span>אני מאשר/ת לפריים נדל״ן להציג ולשווק את הנכס ללקוחותיה, ללא בלעדיות, ללא עלות וללא התחייבות.</span></label>
+<label class="ok"><input type="checkbox" name="ok" required><span>אני בעל/ת הנכס (או מורשה מטעמו/ה) ומאשר/ת לפריים נדל״ן להציג ולשווק את הנכס ללקוחותיה, ללא בלעדיות, ללא עלות וללא התחייבות, ולפנות אליי בנוגע לנכס. <a href="/preview/privacy.html" target="_blank">מדיניות פרטיות</a> · <a href="/preview/terms.html" target="_blank">תנאי שימוש</a></span></label>
 <p class="hint">איך לשלוח?</p><div id="lch"></div></form>`);
- const f=document.getElementById('lf'),upd=()=>{const d=new FormData(f);const t=['היי איתמר, אני רוצה לפרסם נכס '+d.get('t')+' 🔑',d.get('k')+(d.get('a')?' · '+d.get('a'):'')+(d.get('h')?' ('+d.get('h')+')':''),[d.get('r')&&d.get('r')+' חד׳',d.get('s')&&d.get('s')+' מ״ר',d.get('fl')&&'קומה '+d.get('fl')].filter(Boolean).join(' · '),d.get('p')&&'מחיר: '+d.get('p')+' ₪',d.get('e')&&'כניסה: '+d.get('e'),d.getAll('f').length&&'יש: '+d.getAll('f').join(', '),d.get('d'),d.get('n')&&'שם: '+d.get('n'),d.get('ph')&&'טלפון: '+d.get('ph'),d.get('ok')?'✅ מאשר/ת לפריים נדל״ן לשווק את הנכס ללקוחותיה, ללא בלעדיות.':'','(תמונות אשלח בהודעה נפרדת)'].filter(Boolean).join('\n');document.getElementById('lch').innerHTML=chooser(t)};
+ const f=document.getElementById('lf'),upd=()=>{const d=new FormData(f);const t=['היי איתמר, אני רוצה לפרסם נכס '+d.get('t')+' 🔑',d.get('k')+(d.get('a')?' · '+d.get('a'):'')+(d.get('h')?' ('+d.get('h')+')':''),[d.get('r')&&d.get('r')+' חד׳',d.get('s')&&d.get('s')+' מ״ר',d.get('fl')&&'קומה '+d.get('fl')].filter(Boolean).join(' · '),d.get('p')&&'מחיר: '+d.get('p')+' ₪',d.get('e')&&'כניסה: '+d.get('e'),d.getAll('f').length&&'יש: '+d.getAll('f').join(', '),d.get('d'),d.get('n')&&'שם: '+d.get('n'),d.get('ph')&&'טלפון: '+d.get('ph'),d.get('ok')?'✅ מאשר/ת לפריים נדל״ן לשווק את הנכס ללקוחותיה, ללא בלעדיות.':'','(תמונות אשלח בהודעה נפרדת)'].filter(Boolean).join('\n');document.getElementById('lch').innerHTML=d.get('ok')?chooser(t):'<p style="color:#b42318;font-weight:700;margin:6px 0">כדי לשלוח, סמנו את תיבת האישור למעלה.</p>'};
  f.addEventListener('input',upd);f.addEventListener('change',upd);upd()}
 const SVC={
 rent:['השכרה','הדירה הנכונה, לפני כולם.','אליכם מגיעות רק דירות שעומדות בדיוק בדרישות שלכם, עם כל הפרטים והתמונות, לפני שהן נחטפות.',['רק דירות רלוונטיות וזמינות','דף תמונות מסודר לכל דירה','תיאום צפיות מהיר, לעיתים באותו היום','משא ומתן על המחיר והתנאים, ובדיקת החוזה לפני חתימה'],'היי איתמר, אני מחפש/ת דירה להשכרה.'],
@@ -514,7 +514,7 @@ textarea{min-height:96px;resize:vertical}
    <label for="fBudget">תקציב או מחיר<input id="fBudget" inputmode="numeric" placeholder="למשל: 9,000 ₪"></label>
   </div>
   <label for="fMsg">עוד פרטים<textarea id="fMsg" placeholder="חדרים, מועד כניסה, מה חובה (מרפסת, חניה, ממ״ד...)"></textarea></label>
-  <button class="btn wa" type="submit">שליחה בווצאפ</button>
+  <label class="okc" style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0 10px"><input type="checkbox" id="fOk" required style="margin-top:4px;width:18px;height:18px"><span>אני מאשר/ת לפריים נדל״ן לחזור אליי בנוגע לפנייה. <a href="/preview/privacy.html" target="_blank">מדיניות פרטיות</a></span></label><button class="btn wa" type="submit">שליחה בווצאפ</button>
   <a class="btn wa" id="sendLink" href="#" target="_blank" rel="noopener">לחצו כאן לפתיחת הווצאפ</a>
   <p class="note">הפרטים נשלחים ישירות אלינו בווצאפ, ושום דבר לא נשמר באתר.</p>
  </form>
@@ -529,7 +529,7 @@ textarea{min-height:96px;resize:vertical}
 <footer class="foot"><div class="in">
  <a class="logo" href="#top"><span class="mark">P</span><span><b style="color:#fff">פריים נדל״ן</b><small>ייעוץ, ניהול, תיווך ושיווק נדל״ן · תל אביב</small></span></a>
  <div>משרד <a href="tel:0552409773">055-2409773</a> · איתמר <a href="tel:0502572525">050-2572525</a> · <a href="mailto:primenadlan2@gmail.com">primenadlan2@gmail.com</a> · <a href="/preview/accessibility.html">הצהרת נגישות</a></div>
-</div></footer>
+</div><div class="lic" style="font-size:13px;opacity:.85;margin-top:8px;line-height:1.6">איתמר ביטון · מתווך מקרקעין מורשה · רישיון תיווך מס׳ 325465<br><a href="/preview/privacy.html">מדיניות פרטיות</a> · <a href="/preview/terms.html">תנאי שימוש</a> · <a href="/preview/accessibility.html">הצהרת נגישות</a></div></footer>
 
 <script>
 {
@@ -560,7 +560,7 @@ const Q=[
  ['אתם בודקים גם את החוזה?','כן. אנחנו עוברים על החוזה, על הבטחונות ועל התנאים לפני החתימה, ומסבירים כל סעיף שחשוב לדעת.']];
 document.getElementById('faqList').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 const f=document.getElementById('f'),sl=document.getElementById('sendLink');
-f.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('fOk').checked){document.getElementById('fOk').closest('label').style.color='#b42318';document.getElementById('fOk').focus();return}const v=id=>document.getElementById(id).value.trim();
  const t=['היי איתמר,',v('fType'),v('fName')&&('שם: '+v('fName')),v('fArea')&&('אזור: '+v('fArea')),v('fBudget')&&('תקציב/מחיר: '+v('fBudget')),v('fMsg')].filter(Boolean).join('\n');
  const url='https://wa.me/972552409773?text='+encodeURIComponent(t);sl.href=url;sl.style.display='inline-flex';try{window.open(url,'_blank')}catch(_){}});
 const sky=document.getElementById('sky');

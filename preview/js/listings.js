@@ -154,7 +154,7 @@ ${l.description ? `<p style="white-space:pre-line;line-height:1.7;margin:8px 0 0
 <p style="font-size:13px;color:var(--mut);margin:12px 0 0">פורסם ${ago(l.created_at)}</p>
 <div class="pl-acts"><a class="pl-own" data-n="call" href="tel:${CFG.tel}">📞 לפרטים ותיאום צפייה</a>
 ${pg ? `<a class="pl-own" href="/preview/n/${pg}.html">עמוד הנכס לשיתוף ↗</a>` : ''}
-<a class="pl-pri" data-n="wa" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(wa)}">💬 שליחת הודעה</a></div></div>`);
+<a class="pl-pri" data-n="wa" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(wa)}">💬 שליחת הודעה</a></div><p style="font-size:12px;color:#6b6f78;margin:8px 0 0">הפנייה ותיאום הצפייה מתבצעים מול פריים נדל״ן – משרד תיווך.</p></div>`);
   md.querySelectorAll('[data-n]').forEach(a => a.addEventListener('click', () => inquiry(l.id, a.dataset.n)));
 }
 function bind(root) { root.addEventListener('click', e => { const ed = e.target.closest('[data-e]'); if (ed) { e.stopPropagation(); const l = CACHE.find(x => x.id === ed.dataset.e); l && openEdit(l); return; } const c = e.target.closest('[data-l]'); if (c) { const l = CACHE.find(x => x.id === c.dataset.l); l && openDetail(l); } }); }
