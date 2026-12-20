@@ -136,7 +136,7 @@ a{color:inherit}
 .bc.a .go{background:var(--gold2);color:#16181d}
 .bc.b .go{background:#16181d;color:#fff}
 .bc .free{position:absolute;inset-inline-end:22px;top:22px;background:#16181d;color:var(--gold2);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;transform:rotate(-6deg)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.tiles .tile:last-child{grid-column:span 2}
 .tile{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px;cursor:pointer;font:inherit;color:var(--ink);text-align:start;transition:border-color .18s,background .18s,transform .18s}
 .tile:hover{border-color:var(--gold);transform:translateY(-1px)}
 .tile:active{transform:none}
@@ -150,7 +150,7 @@ a{color:inherit}
 svg.si{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 .tile .tar{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:900px){.big2{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.tiles{grid-template-columns:1fr;gap:8px}.tile{padding:13px 14px}.tile .ic{width:40px;height:40px}}
+@media(max-width:600px){.tiles{grid-template-columns:1fr 1fr;gap:8px}.tile{padding:11px 10px;gap:9px}.tile .ic{width:34px;height:34px;border-radius:10px}.tile .tar{display:none}.tile b{font-size:14.5px}.tile small{font-size:12px}}
 /* modal */
 .md{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.55);display:none;align-items:center;justify-content:center;padding:16px}
 .md.on{display:flex}
@@ -217,7 +217,6 @@ svg.si{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7
  </div>
  <div class="tiles">
   <button class="tile" data-act="tour"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span><span class="tx"><b>תיאום צפייה</b><small>בדירה שראיתם אצלנו</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
-  <button class="tile" data-act="value"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="m7.5 15 3.5-3.5 3 3 5-5.5"/><path d="M15.5 9H19v3.5"/></svg></span><span class="tx"><b>כמה שווה הנכס שלי?</b><small>הערכת מחיר חינם</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
   <button class="tile" data-act="buy"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20H11"/><circle cx="16.5" cy="16" r="3"/><path d="m21 20.5-2.3-2.3"/></svg></span><span class="tx"><b>מחפשים לקנות</b><small>דירה או בית</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
   <button class="tile" data-act="manage"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></span><span class="tx"><b>ניהול נכס</b><small>בלי כאב ראש</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
   <button class="tile" data-act="contract"><span class="ic"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4"/></svg></span><span class="tx"><b>בדיקת חוזה</b><small>לפני שחותמים</small></span><svg class="tar" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
@@ -323,7 +322,7 @@ document.addEventListener('click',e=>{const sv=e.target.closest('[data-svc]');if
 .lux h2{font-size:clamp(30px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:.98}
 .lux h2 span{color:var(--gold)}
 .lux .hd p{max-width:420px;color:var(--mut);margin:0}
-.luxg{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(165px,15vw,220px);gap:12px}
+.luxg{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(120px,10.5vw,155px);gap:12px}
 .lc{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#222}
 .lc.big{grid-column:span 2;grid-row:span 2}
 .lc img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -334,8 +333,8 @@ document.addEventListener('click',e=>{const sv=e.target.closest('[data-svc]');if
 .lc.big b{font-size:clamp(22px,2.4vw,34px)}
 .lc small{color:#e9dcc2;font-size:14px}
 .lux .note{font-size:12px;color:var(--mut);margin:12px 0 0}
-@media(max-width:860px){.luxg{grid-template-columns:1fr 1fr;grid-auto-rows:155px}.lc.big{grid-column:1/-1;grid-row:span 1;}}
-@media(max-width:560px){.luxg{grid-template-columns:1fr;grid-auto-rows:185px}}
+@media(max-width:860px){.luxg{grid-template-columns:1fr 1fr;grid-auto-rows:130px}.lc.big{grid-column:1/-1;grid-row:span 1;}.luxg .lc:last-child{grid-column:1/-1}}
+@media(max-width:560px){.luxg{grid-template-columns:1fr 1fr;grid-auto-rows:120px}.lc figcaption{padding:10px 12px}.lc b{font-size:15px}.lc small{font-size:12px}}
 </style>
 <section class="band lux" id="lux"><div class="in">
  <div class="hd">
@@ -343,12 +342,12 @@ document.addEventListener('click',e=>{const sv=e.target.closest('[data-svc]');if
   <p>פנטהאוזים עם בריכת גג, וילות, בתים עם מדשאה ומרפסות עם נוף לעיר. אותה עבודה מסודרת, בכל רמת מחיר.</p>
  </div>
  <div class="luxg">
-  <figure class="lc big"><img src="img/lux/villa.jpg" alt="וילות עם בריכה" loading="lazy"><figcaption><b>וילות עם בריכה</b><small>צהלה · רמת אביב · אפקה</small></figcaption></figure>
-  <figure class="lc "><img src="img/lux/penthouse.jpg" alt="פנטהאוזים עם בריכת גג" loading="lazy"><figcaption><b>פנטהאוזים עם בריכת גג</b><small>הצפון הישן · כיכר המדינה</small></figcaption></figure>
-  <figure class="lc "><img src="img/lux/terrace.jpg" alt="מרפסות גג ונוף לעיר" loading="lazy"><figcaption><b>מרפסות גג ונוף לעיר</b><small>לב העיר · הצפון הישן</small></figcaption></figure>
-  <figure class="lc "><img src="img/lux/garden.jpg" alt="בתים עם מדשאה" loading="lazy"><figcaption><b>בתים עם מדשאה</b><small>רמת החייל · צהלה · נווה אביבים</small></figcaption></figure>
-  <figure class="lc "><img src="img/lux/interior.jpg" alt="עיצוב פנים ברמה אחרת" loading="lazy"><figcaption><b>עיצוב פנים ברמה אחרת</b><small>כל האזורים</small></figcaption></figure>
-  <figure class="lc "><img src="img/lux/house-night.jpg" alt="בתים פרטיים" loading="lazy"><figcaption><b>בתים פרטיים</b><small>אפקה · תל ברוך · רמת אביב</small></figcaption></figure>
+  <figure class="lc big"><img src="img/lux/villa.jpg" alt="וילות עם בריכה" loading="lazy"><figcaption><b>וילות עם בריכה</b></figcaption></figure>
+  <figure class="lc "><img src="img/lux/penthouse.jpg" alt="פנטהאוזים עם בריכת גג" loading="lazy"><figcaption><b>פנטהאוזים עם בריכת גג</b></figcaption></figure>
+  <figure class="lc "><img src="img/lux/terrace.jpg" alt="מרפסות גג ונוף לעיר" loading="lazy"><figcaption><b>מרפסות גג ונוף לעיר</b></figcaption></figure>
+  <figure class="lc "><img src="img/lux/garden.jpg" alt="בתים עם מדשאה" loading="lazy"><figcaption><b>בתים עם מדשאה</b></figcaption></figure>
+  <figure class="lc "><img src="img/lux/interior.jpg" alt="עיצוב פנים ברמה אחרת" loading="lazy"><figcaption><b>עיצוב פנים ברמה אחרת</b></figcaption></figure>
+  <figure class="lc "><img src="img/lux/house-night.jpg" alt="בתים פרטיים" loading="lazy"><figcaption><b>בתים פרטיים</b></figcaption></figure>
  </div>
  <p class="note">התמונות להמחשה בלבד · Unsplash</p>
 </div></section>
@@ -531,8 +530,8 @@ textarea{min-height:96px;resize:vertical}
 </style>
 <footer class="foot"><div class="in">
  <a class="logo" href="#top"><span class="mark">P</span><span><b style="color:#fff">פריים נדל״ן</b><small>ייעוץ, ניהול, תיווך ושיווק נדל״ן · תל אביב</small></span></a>
- <div>משרד <a href="tel:0552409773">055-2409773</a> · איתמר <a href="tel:0502572525">050-2572525</a> · <a href="mailto:primenadlan2@gmail.com">primenadlan2@gmail.com</a> · <a href="/accessibility.html">הצהרת נגישות</a></div>
-</div><div class="lic" style="font-size:13px;opacity:.85;margin-top:8px;line-height:1.6">איתמר ביטון · מתווך מקרקעין מורשה<br><a href="/privacy.html">מדיניות פרטיות</a> · <a href="/terms.html">תנאי שימוש</a> · <a href="/accessibility.html">הצהרת נגישות</a></div></footer>
+ <div>משרד <a href="tel:0552409773">055-2409773</a> · <a href="mailto:primenadlan2@gmail.com">primenadlan2@gmail.com</a></div>
+</div><div class="lic" style="font-size:13px;opacity:.85;margin-top:8px;line-height:1.6"><a href="/privacy.html">מדיניות פרטיות</a> · <a href="/terms.html">תנאי שימוש</a> · <a href="/accessibility.html">הצהרת נגישות</a></div></footer>
 
 <script>
 {
