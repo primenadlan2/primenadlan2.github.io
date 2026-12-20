@@ -209,7 +209,7 @@ async function mountBoard(el, filtersEl) {
   const ADM = !!getPin();
   try { if (ADM) { try { L = await rpc('admin_list', { p_pin: getPin() }); if (!L || !L.length) throw 0; } catch (e) { dropPin(); L = await list(500); } } else L = await list(500); CACHE = L; } catch (e) { el.innerHTML = `<div class="pl-empty">לא הצלחנו לטעון את המודעות כרגע.</div>`; return; }
   const isAdm = ADM && !!getPin();
-  if (!el.parentNode.querySelector('.pl-adm')) { const a = document.createElement('a'); a.href = '#admin'; a.className = 'pl-adm'; a.textContent = isAdm ? '🔓 יציאה ממצב ניהול' : '🔒 ניהול'; a.onclick = e => { e.preventDefault(); if (isAdm) { dropPin(); location.hash = ''; location.reload(); } else openLogin(); }; el.after(a); }
+  if ((isAdm || /admin/.test(location.hash + location.search)) && !el.parentNode.querySelector('.pl-adm')) { const a = document.createElement('a'); a.href = '#admin'; a.className = 'pl-adm'; a.textContent = isAdm ? '🔓 יציאה ממצב ניהול' : '🔒 ניהול'; a.onclick = e => { e.preventDefault(); if (isAdm) { dropPin(); location.hash = ''; location.reload(); } else openLogin(); }; el.after(a); }
   if (isAdm && !el.parentNode.querySelector('.pl-abar')) { const b = document.createElement('div'); b.className = 'pl-abar'; b.innerHTML = `<span>🔓 מצב ניהול – לחצו "עריכה" על מודעה כדי לשנות מחיר ופרטים</span><button type="button">יציאה</button>`; b.querySelector('button').onclick = () => { dropPin(); location.reload(); }; el.before(b); }
   const areasHere = [...new Set(L.map(l => l.area))];
   filtersEl.innerHTML = `<select id="fd"><option value="">השכרה ומכירה</option><option value="rent">להשכרה</option><option value="sale">למכירה</option></select>
@@ -254,7 +254,7 @@ function openForm(deal) {
 <label>תיאור<textarea name="description" rows="3" maxlength="1500" placeholder="כמה מילים על הנכס"></textarea></label>
 <label>תמונות וסרטונים (עד 15 · עד 3 סרטונים, כל סרטון עד 50MB)</label><div class="pl-drop" tabindex="0"><b>📷🎬 לחצו להעלאת תמונות וסרטונים</b><span style="font-size:14px;color:var(--mut)">או גררו לכאן</span><input type="file" accept="image/*,video/*" multiple hidden></div><div class="pl-thumbs"></div>
 <div class="pl-two"><label>שם *<input name="owner_name" maxlength="60" autocomplete="name" required></label><label>נייד *<input name="owner_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required></label></div>
-<label class="pl-ok"><input type="checkbox" name="consent" checked><span>אני בעל/ת הנכס (או מורשה מטעמו) ומאשר/ת לפריים נדל״ן לפרסם את הנכס באתר ולהציג ולשווק אותו ללקוחותיה, ללא בלעדיות, ללא עלות וללא התחייבות.</span></label>
+<label class="pl-ok"><input type="checkbox" name="consent" required><span>אני בעל/ת הנכס (או מורשה מטעמו) ומאשר/ת לפריים נדל״ן לפרסם את הנכס באתר ולהציג ולשווק אותו ללקוחותיה, ללא בלעדיות, ללא עלות וללא התחייבות.</span></label>
 <p class="pl-err" hidden></p><button class="pl-go" type="submit">פרסום המודעה ←</button></form>`);
   const f = box.querySelector('form'), inp = box.querySelector('input[type=file]'), drop = box.querySelector('.pl-drop'), th = box.querySelector('.pl-thumbs'), err = box.querySelector('.pl-err'), go = box.querySelector('.pl-go');
   if (deal) f.deal.value = deal;
