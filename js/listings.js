@@ -154,7 +154,7 @@ ${l.description ? `<p style="white-space:pre-line;line-height:1.7;margin:8px 0 0
 <p style="font-size:13px;color:var(--mut);margin:12px 0 0">פורסם ${ago(l.created_at)}</p>
 <div class="pl-acts"><a class="pl-own" data-n="call" href="tel:${CFG.tel}">📞 לפרטים ותיאום צפייה</a>
 ${pg ? `<a class="pl-own" href="/n/${pg}.html">עמוד הנכס לשיתוף ↗</a>` : ''}
-<a class="pl-pri" data-n="wa" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(wa)}">💬 שליחת הודעה</a></div></div>`);
+<a class="pl-pri" data-n="wa" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(wa)}">💬 שליחת הודעה</a></div><p style="font-size:12px;color:#6b6f78;margin:8px 0 0">הפנייה ותיאום הצפייה מתבצעים מול פריים נדל״ן – משרד תיווך.</p></div>`);
   md.querySelectorAll('[data-n]').forEach(a => a.addEventListener('click', () => inquiry(l.id, a.dataset.n)));
 }
 function bind(root) { root.addEventListener('click', e => { const ed = e.target.closest('[data-e]'); if (ed) { e.stopPropagation(); const l = CACHE.find(x => x.id === ed.dataset.e); l && openEdit(l); return; } const c = e.target.closest('[data-l]'); if (c) { const l = CACHE.find(x => x.id === c.dataset.l); l && openDetail(l); } }); }
@@ -228,6 +228,7 @@ async function mountBoard(el, filtersEl) {
   const q = new URLSearchParams(location.search); if (q.get('area')) filtersEl.querySelector('#fa').value = q.get('area');
   const draw = () => { const d = filtersEl.querySelector('#fd').value, a = filtersEl.querySelector('#fa').value, r = filtersEl.querySelector('#fr').value, p = +filtersEl.querySelector('#fp').value.replace(/\D/g, '');
     const F = L.filter(l => (!d || l.deal === d) && (!a || l.area === a) && (!r || (r === '4' ? l.rooms >= 4 : Math.floor(l.rooms || 0) === +r)) && (!p || !l.price || l.price <= p) && [...FX].every(f => hasF(l, f)));
+    try { window.PN_open = openDetail; document.dispatchEvent(new CustomEvent('pn:list', { detail: F })); } catch (e) {}
     if (!L.length) { el.innerHTML = `<div class="pl-empty">עוד אין כאן מודעות. היו הראשונים לפרסם נכס, בחינם.</div>`; return; }
     if (!F.length) { el.innerHTML = `<div class="pl-empty">אין כרגע מודעות שמתאימות לסינון.</div>`; return; }
     if (a) { el.innerHTML = `<div class="pl-grid">${F.map(card).join('')}</div>`; deco(); return; }
