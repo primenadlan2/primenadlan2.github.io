@@ -159,20 +159,39 @@ ${pg ? `<a class="pl-own" href="/n/${pg}.html">עמוד הנכס לשיתוף �
 }
 function bind(root) { root.addEventListener('click', e => { const ed = e.target.closest('[data-e]'); if (ed) { e.stopPropagation(); const l = CACHE.find(x => x.id === ed.dataset.e); l && openEdit(l); return; } const c = e.target.closest('[data-l]'); if (c) { const l = CACHE.find(x => x.id === c.dataset.l); l && openDetail(l); } }); }
 
+async function upgradeSecret(cur, keep) {
+  modal(`<div class="pl-in"><h3>🔐 שדרוג אבטחה</h3>
+<p style="color:var(--mut);margin:4px 0 12px">קוד של 4 ספרות קל לנחש. בחרו סיסמה חדשה לניהול: לפחות 12 תווים, לא רק ספרות. מהרגע שתישמר, הקוד הישן יפסיק לעבוד.</p>
+<form class="pl-f"><label>סיסמה חדשה<input name="a" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+<label>שוב, לאימות<input name="b" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+<p class="pl-err" hidden></p><button class="pl-go" type="submit">שמירת הסיסמה</button> <button class="pl-go" type="button" data-later style="background:none;color:var(--mut)">אחר כך</button></form></div>`);
+  const f = md.querySelector('form'), err = md.querySelector('.pl-err');
+  const go = () => { location.hash = ''; location.reload(); };
+  f.querySelector('[data-later]').onclick = () => { setPin(cur, keep); go(); };
+  f.onsubmit = async e => { e.preventDefault(); err.hidden = true; const a = f.a.value, b = f.b.value;
+    if (a !== b) { err.textContent = 'הסיסמאות לא זהות'; err.hidden = false; return; }
+    if (a.length < 12 || /^\d+$/.test(a)) { err.textContent = 'לפחות 12 תווים, ולא רק ספרות'; err.hidden = false; return; }
+    try { const ok = await rpc('admin_set_passphrase', { p_current: cur, p_new: a });
+      if (!ok) { err.textContent = 'הקוד הנוכחי לא אומת – התחברו מחדש'; err.hidden = false; return; }
+      dropPin(); setPin(a, keep); go();
+    } catch (x) { err.textContent = /weak/.test(String(x.message)) ? 'הסיסמה חלשה מדי – לפחות 12 תווים, לא רק ספרות' : 'שגיאה – נסו שוב'; err.hidden = false; }
+  };
+}
 async function openLogin() {
   let isSet = true; try { isSet = await rpc('admin_status'); } catch (e) {}
   modal(`<div class="pl-in"><h3>${isSet ? '🔒 כניסה לניהול' : '🔒 בחירת קוד ניהול'}</h3>
-<p style="color:var(--mut);margin:4px 0 12px">${isSet ? 'הקלידו את הקוד הסודי (4 ספרות)' : 'בחרו קוד סודי של 4 ספרות. הקוד נשמר פעם אחת ולא ניתן לבחור אותו שוב מכאן.'}</p>
-<form class="pl-f"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required style="font-size:28px;letter-spacing:10px;text-align:center;max-width:220px">
+<p style="color:var(--mut);margin:4px 0 12px">${isSet ? 'הקלידו את הקוד או הסיסמה' : 'בחרו קוד סודי של 4 ספרות. הקוד נשמר פעם אחת ולא ניתן לבחור אותו שוב מכאן.'}</p>
+<form class="pl-f"><input name="pin" type="password" maxlength="128" autocomplete="current-password" required style="font-size:22px;letter-spacing:2px;text-align:center;max-width:320px">
 <label class="pl-ok" style="margin-top:10px"><input type="checkbox" name="keep"><span>לזכור אותי במכשיר הזה</span></label>
 <p class="pl-err" hidden></p><button class="pl-go" type="submit">${isSet ? 'כניסה' : 'שמירת הקוד'}</button></form></div>`);
   const f = md.querySelector('form'), err = md.querySelector('.pl-err'); f.pin.focus();
   f.onsubmit = async e => { e.preventDefault(); err.hidden = true; const p = f.pin.value.trim();
-    if (!/^\d{4}$/.test(p)) { err.textContent = 'הקוד צריך להיות 4 ספרות'; err.hidden = false; return; }
+    if (isSet ? p.length < 4 : !/^\d{4}$/.test(p)) { err.textContent = isSet ? 'הקלידו את הקוד או הסיסמה' : 'הקוד צריך להיות 4 ספרות'; err.hidden = false; return; }
     try {
       if (!isSet) { const ok = await rpc('admin_set_pin', { p_pin: p }); if (!ok) { err.textContent = 'כבר נקבע קוד – הקלידו אותו'; err.hidden = false; isSet = true; return; } }
       const ok = await rpc('admin_check', { p_pin: p });
       if (!ok) { err.textContent = 'קוד שגוי'; err.hidden = false; return; }
+      if (/^\d{4}$/.test(p)) return upgradeSecret(p, f.keep.checked);
       setPin(p, f.keep.checked); location.hash = ''; location.reload();
     } catch (x) { err.textContent = String(x.message) === 'locked' ? 'יותר מדי ניסיונות. נסו שוב בעוד 15 דקות.' : 'שגיאה – נסו שוב'; err.hidden = false; }
   };
