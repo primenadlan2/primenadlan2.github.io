@@ -6,9 +6,11 @@
   let s; try { s = sessionStorage.getItem('pn_s') || Math.random().toString(36).slice(2, 12); sessionStorage.setItem('pn_s', s); } catch (e) { s = 'x'; }
   const mob = matchMedia('(max-width:760px)').matches;
   let ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; if (ref === location.hostname) ref = ''; } catch (e) {}
+  // 23.12: a personal page's address holds the client's secret key (/c/<key>.html) — never store it; record the page type only
+  const PAGE = location.pathname.replace(/^\/c\/[A-Za-z0-9_-]{6,}\.html$/, '/c/*').slice(0, 200);
   const q = new URLSearchParams(location.search);
-  const cc = (q.get('c') || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 20);
-  const src = (q.get('utm_source') || q.get('src') || (cc ? 'c-' + cc : '')).slice(0, 60);
+  // 23.12: a client code in a public apartment link (?c=) is no longer used to attribute visits (forwarded links make it unreliable)
+  const src = (q.get('utm_source') || q.get('src') || '').slice(0, 60);
   const fbc = /^fb-/i.test(src) ? src.slice(3).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) : '';
   // 23.12: a form-failure event that could not be delivered (device offline) waits in this browser and is sent once when the
   // connection is back (or on the next visit). Only the technical event is kept: page + failure code, never the form's details.
@@ -20,7 +22,7 @@
   const post = b => fetch(U, { method: 'POST', keepalive: true, headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(b) })
     .then(r => { if (!r.ok && r.status >= 500) throw r.status; });
   const send = (ev, item) => {
-    const b = { ev, page: location.pathname.slice(0, 200), ref: ref.slice(0, 120), src, mob, sess: s, item: item ? String(item).slice(0, 80) : null };
+    const b = { ev, page: PAGE, ref: ref.slice(0, 120), src, mob, sess: s, item: item ? String(item).slice(0, 80) : null };
     const keep = ev === 'form' && b.item && b.item.indexOf('fail:') === 0;
     if (keep && navigator.onLine === false) { qadd(b); return; }
     try { post(b).catch(() => { if (keep) qadd(b); }); } catch (e) { if (keep) qadd(b); }
@@ -44,7 +46,7 @@
     const h = a.getAttribute('href') || '';
     const it = a.dataset.item || (location.hash.match(/l=([0-9a-f-]{8})/) || [])[1] || '';
     if (fbc && /wa\.me/.test(h) && h.indexOf(encodeURIComponent(fbc)) < 0) { try { const u = new URL(a.href); const t = u.searchParams.get('text') || 'היי, אני פונה לגבי המודעה'; u.searchParams.set('text', t + ' (מודעה ' + fbc + ')'); a.href = u.toString(); } catch (x) {} }
-    const dm = h.match(/\/d\/([a-z]\d+)\.html/); if (dm) { send('card', dm[1]); return; }
+    if (/\/d\/[a-z]\d+\.html/.test(h)) return; // 23.12: apartment clicks are not inserted directly (see proposals/card_view_design)
     if (/wa\.me|whatsapp/.test(h)) send('wa', it); else if (/^tel:/.test(h)) send('tel', it); else if (/^sms:/.test(h)) send('sms', it);
   }, true);
 })();
