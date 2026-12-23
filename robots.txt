@@ -1,4 +1,12 @@
+# 23.12: מנועי חיפוש לא נכנסים לדפים האישיים ולגלריות; תצוגה מקדימה של קישור בווטסאפ/פייסבוק כן
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
 User-agent: *
 Disallow: /c/
 Disallow: /d/
+
 Sitemap: https://primenadlan.co.il/sitemap.xml
