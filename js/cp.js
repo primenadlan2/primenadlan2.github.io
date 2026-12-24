@@ -1,4 +1,4 @@
-/* Prime Nadlan – personal page loader (22.12 v1.2). Cards and name come from Supabase by key; nothing about the client is in the public files. */
+/* Prime Nadlan – personal page loader (24.12 v1.3). Cards and name come from Supabase by key; nothing about the client is in the public files. */
 (() => {
   const U = 'https://wvcfwcxoipbuvkjwhmvk.supabase.co/rest/v1/rpc/';
   const K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2Y2Z3Y3hvaXBidXZrandobXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MTQ2MjUsImV4cCI6MjExMjM5MDYyNX0.RW8MlP1WIjIqf1IA_e7RcVRArp56ePENaDQYs0J4AsY';
@@ -17,6 +17,9 @@
     const hm = document.querySelector('.home'); if (hm) box.appendChild(hm);
     const ft = document.querySelector('.foot'); if (ft) box.appendChild(ft);
     if (!cs.some(c => c.style.display !== 'none')) { const e = document.querySelector('.empty'); if (e) e.hidden = false; }
+    // 24.12: opening an apartment from the personal page is attributed to the client on the server (key verified there, never stored)
+    cs.forEach(a => a.querySelectorAll('a[href^="/d/"]').forEach(x => x.addEventListener('click', () => { const pid = (x.getAttribute('href').match(/^\/d\/([a-z][0-9a-z]{1,15})\.html/) || [])[1]; if (!pid) return;
+      try { fetch(U + 'log_client_click', { method: 'POST', keepalive: true, headers: H, body: JSON.stringify({ p_key: key, p_pid: pid }) }); } catch (e) {} })));
     cs.forEach(a => { const k = a.dataset.k, t = (a.querySelector('h2') || {}).textContent || '';
       const y = a.querySelector('[data-fb=see]'); if (y) y.addEventListener('click', () => fb(k, 'see', '', t));
       const l = a.querySelector('[data-fb=like]'); if (l) l.addEventListener('click', () => { if (l.classList.contains('on')) return; fb(k, 'like', '', t); l.classList.add('on'); l.textContent = '👍 סימנתי, תודה!'; }); });
