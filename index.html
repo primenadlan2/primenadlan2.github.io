@@ -50,6 +50,9 @@ a{color:inherit}
 .menu a:hover{background:rgba(255,255,255,.08);color:#fff}
 .top .call{flex:none;text-decoration:none;color:var(--gold2);border:1px solid rgba(217,191,140,.6);padding:8px 14px;border-radius:999px;font-weight:700;white-space:nowrap}
 @media(max-width:900px){.menu{display:none}.top .call{margin-inline-start:auto}}
+/* mobile-qa 25.12: on narrow phones (320px) and in English mode the logo + phone button were wider than the screen → horizontal scroll. Let the logo text shrink/wrap instead. */
+.logo{min-width:0;flex:0 1 auto}.logo>span{min-width:0}
+@media(max-width:380px){.top .in{gap:10px}.top .call{padding:8px 10px}.logo small{font-size:12px}}
 </style>
 <header class="top"><div class="in">
  <a class="logo" href="#top"><span class="mark">P</span><span><b>פריים נדל״ן</b><small>ייעוץ, ניהול, תיווך ושיווק נדל״ן</small></span></a>
@@ -99,7 +102,7 @@ a{color:inherit}
   </div>
   <ul class="chips"><li><button type="button" data-svc="rent">השכרה <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="sale">מכירה וקנייה <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="owners">שיווק נכסים לבעלים <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="advice">ייעוץ וליווי <span aria-hidden="true">↓</span></button></li><li><button type="button" data-svc="manage">ניהול נכסים <span aria-hidden="true">↓</span></button></li></ul>
  </div>
- <div class="hbg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=2200&q=80" alt="" style="object-position:center 85%"></div>
+ <div class="hbg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&q=80&w=2200" srcset="https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&q=80&w=1600 1600w, https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&q=80&w=2200 2200w" sizes="100vw" fetchpriority="high" alt="" style="object-position:center 85%"></div>
  <div class="sky" aria-hidden="true" hidden><svg id="sky" preserveAspectRatio="xMidYMax slice"></svg></div>
 </section>
 <style>
@@ -157,7 +160,9 @@ svg.si{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7
 .mb{background:var(--card);color:var(--ink);border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:24px 22px;position:relative}
 .mb h3{font-size:26px;font-weight:800;margin:0 0 6px}
 .mb .s{color:var(--mut);margin:0 0 16px;font-size:16px}
-.mx{position:absolute;inset-inline-end:14px;top:12px;background:none;border:0;font-size:28px;cursor:pointer;color:var(--mut)}
+.mx{position:absolute;inset-inline-end:14px;top:12px;background:none;border:0;font-size:28px;cursor:pointer;color:var(--mut);min-width:44px;min-height:44px}
+/* mobile-qa 25.12: the consent checkbox was squeezed to 12px wide by its flex label */
+#fOk,.ok input[type=checkbox]{flex:none}
 .mb form{display:grid;gap:12px;background:none;border:0;border-radius:0;padding:0}
 .mb .two label,.mb form>label{margin:0}
 .mb label{display:grid;gap:5px;font-size:14px;color:var(--mut);font-weight:600}
@@ -585,5 +590,7 @@ const draw=()=>{const W=sky.clientWidth||1000,H=sky.clientHeight||300;let s=7,r=
 const ro=new ResizeObserver(draw);ro.observe(sky);draw();
 }
 </script>
-<script>(()=>{const z=n=>String(n).padStart(2,'0');const td=()=>{const d=new Date();return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};const sync=f=>{const t=f.querySelector('[name=et]:checked'),d=f.querySelector('[name=ed]'),h=f.querySelector('[name=e]');if(!d||!h)return;const isD=!!t&&t.value==='date';d.hidden=!isD;d.min=td();h.value=!t?'':!isD?'מיידי':(d.value?d.value.split('-').reverse().join('.'):'')};document.addEventListener('input',e=>{const f=e.target.form;if(!f||!f.querySelector('[name=et]'))return;if(e.target.name==='et'||e.target.name==='ed'){sync(f);if(e.target.name==='et'&&e.target.value==='date'){const d=f.querySelector('[name=ed]');setTimeout(()=>{try{d.focus();d.showPicker&&d.showPicker()}catch(_){}} ,0)}}},true);window.pnEntrySync=sync})();</script></body>
+<script>(()=>{const z=n=>String(n).padStart(2,'0');const td=()=>{const d=new Date();return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};const sync=f=>{const t=f.querySelector('[name=et]:checked'),d=f.querySelector('[name=ed]'),h=f.querySelector('[name=e]');if(!d||!h)return;const isD=!!t&&t.value==='date';d.hidden=!isD;d.min=td();h.value=!t?'':!isD?'מיידי':(d.value?d.value.split('-').reverse().join('.'):'')};document.addEventListener('input',e=>{const f=e.target.form;if(!f||!f.querySelector('[name=et]'))return;if(e.target.name==='et'||e.target.name==='ed'){sync(f);if(e.target.name==='et'&&e.target.value==='date'){const d=f.querySelector('[name=ed]');setTimeout(()=>{try{d.focus();d.showPicker&&d.showPicker()}catch(_){}} ,0)}}},true);window.pnEntrySync=sync})();</script><script>/* mobile-qa 25.12: on phones, images/fonts that finish loading after the #hash jump push the target, leaving its heading under the sticky header. Re-align once loading settles, unless the visitor already scrolled. */
+(()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h||/^(seek|search|חיפוש)/.test(h))return;let moved=false;['touchstart','wheel','keydown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));const go=()=>{const t=document.getElementById(h);if(!t||moved)return;const de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';t.scrollIntoView({block:'start'});de.style.scrollBehavior=sb};addEventListener('load',()=>{setTimeout(go,500);setTimeout(go,1600)},{once:true})})();</script>
+</body>
 </html>

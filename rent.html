@@ -49,6 +49,9 @@ a{color:inherit}
 .menu a:hover{background:rgba(255,255,255,.08);color:#fff}
 .top .call{flex:none;text-decoration:none;color:var(--gold2);border:1px solid rgba(217,191,140,.6);padding:8px 14px;border-radius:999px;font-weight:700;white-space:nowrap}
 @media(max-width:900px){.menu{display:none}.top .call{margin-inline-start:auto}}
+/* mobile-qa 25.12: on narrow phones (320px) and in English mode the logo + phone button were wider than the screen → horizontal scroll. Let the logo text shrink/wrap instead. */
+.logo{min-width:0;flex:0 1 auto}.logo>span{min-width:0}
+@media(max-width:380px){.top .in{gap:10px}.top .call{padding:8px 10px}.logo small{font-size:12px}}
 </style>
 <header class="top"><div class="in">
  <a class="logo" href="index.html"><span class="mark">P</span><span><b>פריים נדל״ן</b><small>ייעוץ, ניהול, תיווך ושיווק נדל״ן</small></span></a>

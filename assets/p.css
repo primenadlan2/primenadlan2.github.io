@@ -16,9 +16,20 @@ a{color:inherit}.top{position:sticky;top:0;z-index:5;background:rgba(22,24,29,.9
 .card .in{padding:14px 16px}.card h2{font:800 21px/1.2 Heebo,sans-serif;margin:0 0 4px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts .btn{flex:1 1 140px;min-height:42px;font-size:15px}
 .no{position:relative}.no select{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9}.lb.on{display:flex}.lb img{max-width:96vw;max-height:88vh;border-radius:8px}
-.lb button{position:absolute;top:12px;inset-inline-end:12px;background:#fff;border:0;border-radius:999px;width:42px;height:42px;font-size:22px;cursor:pointer}
+.lb button{position:absolute;top:12px;inset-inline-end:12px;background:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
 .lb .nx,.lb .pv{top:50%;transform:translateY(-50%)}.lb .nx{inset-inline-end:auto;inset-inline-start:12px}.lb .pv{inset-inline-end:12px;top:50%}
 .lb .cnt{position:absolute;bottom:16px;color:#fff;font-size:15px}
 .foot{text-align:center;color:var(--mut);font-size:14px;margin-top:14px}
 .home{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}.home .btn{flex:1 1 160px;max-width:260px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* mobile-qa 25.12: while the photo viewer is open, the floating accessibility button must not cover its arrows (same rule as n.css) */
+.lbon #a11y-btn,.lbon #pnLang{display:none!important}
+/* mobile-qa 25.12: the photo counter "1 / 6" rendered as "6 / 1" inside the RTL page */
+.lb .cnt{direction:ltr;unicode-bidi:isolate}
+
+/* 25.12: English mode on narrow phones: let the logo text wrap so the phone number stays on screen */
+.top>a:first-child{min-width:0;flex:0 1 auto}.top>a:first-child>span{min-width:0}
+html[lang=en] .cta>.btn{min-width:0;padding:0 12px;text-align:center;line-height:1.2}
+.top .mark{flex:none}
+.top .ph{flex:none}
+@media(max-width:400px){html[lang=en] .top small{display:none}}

@@ -19,3 +19,7 @@ h1{font:800 clamp(26px,5.2vw,38px)/1.15 Heebo,sans-serif;margin:0 0 6px}.price{f
 .lbon #a11y-btn{display:none!important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:520px){.gal{grid-template-columns:1fr}}
+/* mobile-qa 25.12: keep room for the fixed .cta bar so the footer links (privacy, terms, accessibility statement) can be reached */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+/* mobile-qa 25.12: the photo counter "1 / 6" rendered as "6 / 1" inside the RTL page */
+.lb .cnt{direction:ltr;unicode-bidi:isolate}
