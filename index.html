@@ -56,7 +56,7 @@ a{color:inherit}
 </style>
 <header class="top"><div class="in">
  <a class="logo" href="#top"><span class="mark">P</span><span><b>פריים נדל״ן</b><small>ייעוץ, ניהול, תיווך ושיווק נדל״ן</small></span></a>
- <nav class="menu" aria-label="ניווט ראשי"><a href="#services">שירותים</a><a href="#lux">יוקרה</a><a href="rent.html">לוח נכסים</a><a href="#why">שוכרים ובעלים</a><a href="#areas">אזורים</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a><a href="#contact">צור קשר</a></nav>
+ <nav class="menu" aria-label="ניווט ראשי"><a href="#services">שירותים</a><a href="rent.html">לוח נכסים</a><a href="#why">שוכרים ובעלים</a><a href="#areas">אזורים</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a><a href="#contact">צור קשר</a></nav>
  <a class="call" href="tel:0552409773">055-2409773</a>
 </div></header>
 
@@ -592,5 +592,6 @@ const ro=new ResizeObserver(draw);ro.observe(sky);draw();
 </script>
 <script>(()=>{const z=n=>String(n).padStart(2,'0');const td=()=>{const d=new Date();return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};const sync=f=>{const t=f.querySelector('[name=et]:checked'),d=f.querySelector('[name=ed]'),h=f.querySelector('[name=e]');if(!d||!h)return;const isD=!!t&&t.value==='date';d.hidden=!isD;d.min=td();h.value=!t?'':!isD?'מיידי':(d.value?d.value.split('-').reverse().join('.'):'')};document.addEventListener('input',e=>{const f=e.target.form;if(!f||!f.querySelector('[name=et]'))return;if(e.target.name==='et'||e.target.name==='ed'){sync(f);if(e.target.name==='et'&&e.target.value==='date'){const d=f.querySelector('[name=ed]');setTimeout(()=>{try{d.focus();d.showPicker&&d.showPicker()}catch(_){}} ,0)}}},true);window.pnEntrySync=sync})();</script><script>/* mobile-qa 25.12: on phones, images/fonts that finish loading after the #hash jump push the target, leaving its heading under the sticky header. Re-align once loading settles, unless the visitor already scrolled. */
 (()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h||/^(seek|search|חיפוש)/.test(h))return;let moved=false;['touchstart','wheel','keydown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));const go=()=>{const t=document.getElementById(h);if(!t||moved)return;const de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';t.scrollIntoView({block:'start'});de.style.scrollBehavior=sb};addEventListener('load',()=>{setTimeout(go,500);setTimeout(go,1600)},{once:true})})();</script>
+<script src="/js/mnav.js?v=2612" defer></script>
 </body>
 </html>
