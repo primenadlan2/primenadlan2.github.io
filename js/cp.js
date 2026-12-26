@@ -34,7 +34,7 @@
       if (d && d.revoked) return fail('הקישור הזה הוחלף בקישור חדש ומאובטח. כתבו לי בווצאפ ואשלח לכם אותו מיד 🙂'.replace(' 🙂',''));
       if (!d || d.busy) return fail(d && d.busy ? 'יש עומס רגעי. נסו שוב בעוד דקה.' : 'הקישור לא נמצא. כתבו לי בווצאפ ואשלח קישור מעודכן.');
       NAME = d.name || '';
-      const h1 = document.querySelector('h1'); if (h1 && NAME) h1.textContent = 'היי ' + NAME + ', אלה הדירות שבחרתי בשבילך';
+      const h1 = document.querySelector('h1'); if (h1 && NAME) h1.textContent = 'היי ' + NAME + ', אלה הדירות שבחרנו בשבילך';
       const nt = document.querySelector('p.note'); if (nt && d.note) nt.textContent = d.note;
       const cta = document.querySelector('.cta a'); if (cta && NAME) cta.href = 'https://wa.me/972552409773?text=' + encodeURIComponent('היי איתמר, זה ' + NAME + '. ');
       box.insertAdjacentHTML('beforeend', (d.cards || []).join(''));
