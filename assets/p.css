@@ -33,3 +33,11 @@ html[lang=en] .cta>.btn{min-width:0;padding:0 12px;text-align:center;line-height
 .top .mark{flex:none}
 .top .ph{flex:none}
 @media(max-width:400px){html[lang=en] .top small{display:none}}
+
+.sheet{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:#fdfcf9}.sheet h3{margin:0 0 8px;font:800 18px Heebo,sans-serif}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.days button,.slots button,.qs label{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;font:600 15px Assistant,sans-serif;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.days button small{display:block;font-size:12px;color:var(--mut)}.days button.on,.slots button.on{border-color:var(--ink);background:var(--ink);color:#fff}.days button.on small{color:#ddd}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:10px}.qs{display:flex;flex-wrap:wrap;gap:6px}.qs input{margin-inline-end:6px}
+.sheet textarea{width:100%;min-height:64px;border:1.5px solid var(--line);border-radius:12px;padding:8px;font:16px Assistant,sans-serif;margin-top:8px}
+.sheet .go{width:100%;max-width:none;margin-top:12px}.sheet .go:disabled{opacity:.5;cursor:default}
+.sheet .ok{background:#e8f5ee;border:1px solid #2e7d5b;color:#1f5e43;border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:600}
