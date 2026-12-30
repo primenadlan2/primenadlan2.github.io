@@ -1,6 +1,6 @@
 /* 26.12 איתמר: תפריט לנייד/טאבלט (☰) + פס יצירת קשר תחתון עד 900px */
 (function(){
-  var css='.mtog{display:none}@media(max-width:900px){.mtog{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;margin-inline-start:8px;flex:none}'
+  var css='.mtog{display:none}.mpanel{display:none}@media(max-width:900px){.mtog{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;margin-inline-start:8px;flex:none}'
   +'.mpanel{position:fixed;inset:0;z-index:2147483000;background:rgba(10,10,12,.45);display:none}.mpanel.open{display:block}'
   +'.mpanel .sh{position:absolute;inset-inline:0;top:0;background:#faf8f4;border-radius:0 0 18px 18px;padding:14px 18px 20px;box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:100vh;overflow:auto}'
   +'.mpanel .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.mpanel .hd b{font-size:18px;color:#16181d}'
