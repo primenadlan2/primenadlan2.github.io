@@ -248,7 +248,7 @@ async function mountBoard(el, filtersEl) {
   const hName = h => h.replace(/^\((.*?) \((.*)$/, '$1 ($2)');
   const inHood = (l, h) => hoodOf(l) === h || (!hoodOf(l) && regsOf(l).includes(H2R[h]) && String(l.description || '').includes(h.split(/[ ,(]/)[0].length > 2 ? h.split(/[ ,(]/)[0] : h));
   const cntR = g => L.filter(l => regsOf(l).includes(g)).length, cntH = h => L.filter(l => inHood(l, h)).length;
-  const bIn = w => 'ב' + String(w).replace(/^ה(?=[א-ת])/, '');
+  const bIn = w => 'ב' + String(w).replace(/^ה(?=(צפון|מושבה|גוש|תקווה|משתלה))/, '');
   const RMS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7];
   filtersEl.innerHTML = `<select id="fd"><option value="">השכרה ומכירה</option><option value="rent">להשכרה</option><option value="sale">למכירה</option></select>
 <select id="fa" aria-label="אזור"><option value="">כל האזורים</option>${REG.map(([g]) => `<option value="${esc(g)}">${esc(g)}${cntR(g) ? ' (' + cntR(g) + ')' : ''}</option>`).join('')}</select>
