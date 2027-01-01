@@ -248,6 +248,7 @@ async function mountBoard(el, filtersEl) {
   const hName = h => h.replace(/^\((.*?) \((.*)$/, '$1 ($2)');
   const inHood = (l, h) => hoodOf(l) === h || (!hoodOf(l) && regsOf(l).includes(H2R[h]) && String(l.description || '').includes(h.split(/[ ,(]/)[0].length > 2 ? h.split(/[ ,(]/)[0] : h));
   const cntR = g => L.filter(l => regsOf(l).includes(g)).length, cntH = h => L.filter(l => inHood(l, h)).length;
+  const bIn = w => 'ב' + String(w).replace(/^ה(?=[א-ת])/, '');
   const RMS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7];
   filtersEl.innerHTML = `<select id="fd"><option value="">השכרה ומכירה</option><option value="rent">להשכרה</option><option value="sale">למכירה</option></select>
 <select id="fa" aria-label="אזור"><option value="">כל האזורים</option>${REG.map(([g]) => `<option value="${esc(g)}">${esc(g)}${cntR(g) ? ' (' + cntR(g) + ')' : ''}</option>`).join('')}</select>
@@ -266,7 +267,7 @@ async function mountBoard(el, filtersEl) {
     filtersEl.querySelector('[data-fxclr]').hidden = !FX.size; draw(); });
   const fa = filtersEl.querySelector('#fa'), fn = filtersEl.querySelector('#fn');
   const fillHoods = () => { const g = fa.value, H = (REG.find(x => x[0] === g) || [, []])[1]; fn.hidden = !H.length;
-    fn.innerHTML = H.length ? `<option value="">כל השכונות ב${esc(g)}</option>` + H.map(h => `<option value="${esc(h)}">${esc(hName(h))}${cntH(h) ? ' (' + cntH(h) + ')' : ''}</option>`).join('') : ''; };
+    fn.innerHTML = H.length ? `<option value="">כל השכונות ${esc(bIn(g))}</option>` + H.map(h => `<option value="${esc(h)}">${esc(hName(h))}${cntH(h) ? ' (' + cntH(h) + ')' : ''}</option>`).join('') : ''; };
   fa.addEventListener('input', () => { fillHoods(); });
   const q = new URLSearchParams(location.search), qa = q.get('area');
   if (qa) { const h = HAL[qa] || qa; if (H2R[h]) { fa.value = H2R[h]; fillHoods(); fn.value = h; } else { const g = (REG.find(x => x[0] === qa) || (RAL[qa] ? [RAL[qa][0]] : null)); if (g) { fa.value = g[0]; fillHoods(); } } }
@@ -274,7 +275,7 @@ async function mountBoard(el, filtersEl) {
     const F = L.filter(l => (!d || l.deal === d) && (!a || regsOf(l).includes(a)) && (!nh || inHood(l, nh)) && (!rmin || (+l.rooms || 0) >= rmin) && (!rmax || (l.rooms && +l.rooms <= rmax)) && (!p || !l.price || l.price <= p) && [...FX].every(f => hasF(l, f)));
     try { window.PN_open = openDetail; document.dispatchEvent(new CustomEvent('pn:list', { detail: F })); } catch (e) {}
     if (!L.length) { el.innerHTML = `<div class="pl-empty">עוד אין כאן מודעות. היו הראשונים לפרסם נכס, בחינם.</div>`; return; }
-    if (!F.length) { const where = nh ? hName(nh) : a; el.innerHTML = `<div class="pl-empty">${where ? 'אין כרגע נכס שמתאים לסינון ב' + esc(where) + '.' : 'אין כרגע מודעות שמתאימות לסינון.'}<br><a class="pl-seek" href="index.html#seek=${encodeURIComponent(nh || a || '')}">🔎 נחפש לך${where ? ' ב' + esc(where) : ''} – השאירו פרטים</a></div>`; return; }
+    if (!F.length) { const where = nh ? hName(nh) : a; el.innerHTML = `<div class="pl-empty">${where ? 'אין כרגע נכס שמתאים לסינון ' + esc(bIn(where)) + '.' : 'אין כרגע מודעות שמתאימות לסינון.'}<br><a class="pl-seek" href="index.html#seek=${encodeURIComponent(nh || a || '')}">🔎 נחפש לך${where ? ' ' + esc(bIn(where)) : ''} – השאירו פרטים</a></div>`; return; }
     if (nh) { el.innerHTML = `<div class="pl-grid">${F.map(card).join('')}</div>`; deco(); return; }
     const by = {}; F.forEach(l => (by[l.area] = by[l.area] || []).push(l));
     el.innerHTML = Object.keys(by).sort((x, y) => AREAS.indexOf(x) - AREAS.indexOf(y)).map(k => `<h3 style="font:800 26px Heebo,sans-serif;margin:30px 0 14px">${esc(k)} <small style="font-size:15px;color:var(--mut)">${by[k].length} מודעות</small></h3><div class="pl-grid">${by[k].map(card).join('')}</div>`).join(''); deco();
