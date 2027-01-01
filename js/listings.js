@@ -39,7 +39,7 @@ const css = `
 @keyframes plIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
 .pl-x{position:absolute;top:10px;inset-inline-end:12px;z-index:3;background:rgba(255,255,255,.9);border:0;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
 .pl-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;background:#111}
-.pl-gal img{flex:0 0 100%;height:min(56vh,460px);object-fit:cover;scroll-snap-align:center}.pl-card{position:relative}.pl-fx2{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.pl-fx2 button{border:1.5px solid #d9cdb8;background:#fff;color:#16181d;border-radius:999px;padding:7px 14px;font:600 14px Heebo,sans-serif;cursor:pointer}.pl-fx2 button.on{background:#16181d;color:#fff;border-color:#16181d}.pl-fx2 .clr{border:0;background:none;text-decoration:underline;color:var(--mut)}.pl-edit{position:absolute;top:10px;left:10px;z-index:3;background:#16181d;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:700 14px Heebo,sans-serif;cursor:pointer}.pl-off{opacity:.45}.pl-offb{position:absolute;top:52px;left:10px;z-index:3;background:#b42318;color:#fff;border-radius:999px;padding:4px 10px;font:700 12px Heebo,sans-serif}.pl-adm{display:inline-block;margin:28px 0 0;font-size:13px;color:var(--mut);text-decoration:none}.pl-abar{position:sticky;top:70px;z-index:5;background:#16181d;color:#fff;border-radius:12px;padding:10px 16px;margin:0 0 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font:600 15px Heebo,sans-serif}.pl-abar button{background:#b8945a;color:#16181d;border:0;border-radius:8px;padding:6px 12px;font:700 14px Heebo,sans-serif;cursor:pointer}.pl-gal video{flex:0 0 100%;height:min(56vh,460px);object-fit:contain;background:#000;scroll-snap-align:center}.pl-ph video{width:100%;height:100%;object-fit:cover;display:block}.pl-thumbs video{width:100%;height:100%;object-fit:cover}
+.pl-gal img{flex:0 0 100%;height:min(56vh,460px);object-fit:cover;scroll-snap-align:center}.pl-card{position:relative}.pl-seek{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:12px;background:var(--gold,#b8945a);color:#16181d;font-weight:700;text-decoration:none}.pl-fx2{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.pl-fx2 button{border:1.5px solid #d9cdb8;background:#fff;color:#16181d;border-radius:999px;padding:7px 14px;font:600 14px Heebo,sans-serif;cursor:pointer}.pl-fx2 button.on{background:#16181d;color:#fff;border-color:#16181d}.pl-fx2 .clr{border:0;background:none;text-decoration:underline;color:var(--mut)}.pl-edit{position:absolute;top:10px;left:10px;z-index:3;background:#16181d;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:700 14px Heebo,sans-serif;cursor:pointer}.pl-off{opacity:.45}.pl-offb{position:absolute;top:52px;left:10px;z-index:3;background:#b42318;color:#fff;border-radius:999px;padding:4px 10px;font:700 12px Heebo,sans-serif}.pl-adm{display:inline-block;margin:28px 0 0;font-size:13px;color:var(--mut);text-decoration:none}.pl-abar{position:sticky;top:70px;z-index:5;background:#16181d;color:#fff;border-radius:12px;padding:10px 16px;margin:0 0 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font:600 15px Heebo,sans-serif}.pl-abar button{background:#b8945a;color:#16181d;border:0;border-radius:8px;padding:6px 12px;font:700 14px Heebo,sans-serif;cursor:pointer}.pl-gal video{flex:0 0 100%;height:min(56vh,460px);object-fit:contain;background:#000;scroll-snap-align:center}.pl-ph video{width:100%;height:100%;object-fit:cover;display:block}.pl-thumbs video{width:100%;height:100%;object-fit:cover}
 .pl-in{padding:20px 22px 22px}
 .pl-in h3{font:800 28px/1.1 Heebo,sans-serif;margin:0 0 6px}
 .pl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -231,11 +231,31 @@ async function mountBoard(el, filtersEl) {
   if ((isAdm || /admin/.test(location.hash + location.search)) && !el.parentNode.querySelector('.pl-adm')) { const a = document.createElement('a'); a.href = '#admin'; a.className = 'pl-adm'; a.textContent = isAdm ? '🔓 יציאה ממצב ניהול' : '🔒 ניהול'; a.onclick = e => { e.preventDefault(); if (isAdm) { dropPin(); location.hash = ''; location.reload(); } else openLogin(); }; el.after(a); }
   if (isAdm && !el.parentNode.querySelector('.pl-abar')) { const b = document.createElement('div'); b.className = 'pl-abar'; b.innerHTML = `<span>🔓 מצב ניהול – לחצו "עריכה" על מודעה כדי לשנות מחיר ופרטים</span><button type="button">יציאה</button>`; b.querySelector('button').onclick = () => { dropPin(); location.reload(); }; el.before(b); }
   const areasHere = [...new Set(L.map(l => l.area))];
+  /* 1.1.2027 איתמר: כל האזורים → כל השכונות באזור (אותה רשימה כמו טופס החיפוש באתר), מסודר לפי ביקוש של לקוחות; חדרים מ־/עד; בלי סינון חיות מחמד */
+  const REG = [['מרכז העיר', ['לב העיר', 'כרם התימנים', 'נווה צדק', 'דרום רוטשילד', 'מתחם שרונה', 'מונטיפיורי']],
+    ['הצפון הישן והחדש', ['הצפון הישן', 'הצפון החדש', 'נמל תל אביב']],
+    ['יפו', ['נגה', 'צפון יפו', 'שוק הפשפשים', 'המושבה האמריקאית-גרמנית', 'יפו העתיקה (נמל יפו)', "עג'מי וגבעת עלייה", 'מרכז יפו', "יפו ג' ונווה גולן", "(יפו ד' (גבעת התמרים"]],
+    ['צפון העיר (מעבר לירקון)', ['רמת אביב', 'רמת אביב החדשה', "רמת אביב ג'", 'נווה אביבים', 'אזורי חן', 'נופי ים', 'אפקה', "נאות אפקה א'", "נאות אפקה ב'", 'תל ברוך', 'תל ברוך צפון', 'רביבים', 'צוקי אביב', 'המשתלה', 'גלילות']],
+    ['מזרח העיר', ['ביצרון ורמת ישראל', 'נחלת יצחק', 'יד אליהו', 'תל חיים', 'צמרות איילון', 'רמת הטייסים', 'כפיר', 'עזרא והארגזים', 'נווה ברבור, כפר שלם מערב', 'נווה אליעזר וכפר שלם מזרח', 'לבנה - ידידיה', 'הגוש הגדול']],
+    ['דרום העיר', ['פלורנטין', 'גבעת הרצל', 'דרום פלורנטין', 'נווה שאנן', 'שפירא', 'נווה עופר', 'התקווה', 'קריית שלום', 'מכללת יפו תל אביב ודקר', 'נווה חן']],
+    ['צפון-מזרח', ['צהלה', 'גני צהלה, רמות צהלה', 'צהלון ושיכוני חיסכון', "תוכנית ל'", 'נווה דן', 'שיכון דן', 'רמת החייל', 'הדר יוסף', 'נווה שרת', 'ניר אביב', 'עתידים']],
+    ['רמת גן', []], ['משרדים', []]];
+  const H2R = {}; REG.forEach(([g, H]) => H.forEach(h => (H2R[h] = g)));
+  const HAL = { 'לב תל אביב': 'לב העיר', 'מרכז העיר': 'לב העיר', 'מרכז תל אביב': 'לב העיר', 'בבלי': 'הצפון החדש', 'כיכר המדינה': 'הצפון החדש', 'צפון ישן מערב': 'הצפון הישן', 'צפון ישן מזרח': 'הצפון החדש', 'רמת אביב ג': "רמת אביב ג'", 'תכנית ל': "תוכנית ל'", 'ביצרון': 'ביצרון ורמת ישראל', 'מתחם נגה': 'נגה', 'נוגה': 'נגה', 'יפו העתיקה': 'יפו העתיקה (נמל יפו)', 'גני שרונה': 'מתחם שרונה' };
+  const RAL = { 'יפו': ['יפו'], 'צפון תל אביב': ['הצפון הישן והחדש', 'צפון העיר (מעבר לירקון)'], 'רמת גן': ['רמת גן'], 'משרדים': ['משרדים'] };
+  const hoodOf = l => { const a = String(l.area || '').trim(); const h = HAL[a] || a; return H2R[h] ? h : ''; };
+  const regsOf = l => { const h = hoodOf(l); return h ? [H2R[h]] : (RAL[String(l.area || '').trim()] || []); };
+  const hName = h => h.replace(/^\((.*?) \((.*)$/, '$1 ($2)');
+  const inHood = (l, h) => hoodOf(l) === h || (!hoodOf(l) && regsOf(l).includes(H2R[h]) && String(l.description || '').includes(h.split(/[ ,(]/)[0].length > 2 ? h.split(/[ ,(]/)[0] : h));
+  const cntR = g => L.filter(l => regsOf(l).includes(g)).length, cntH = h => L.filter(l => inHood(l, h)).length;
+  const RMS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7];
   filtersEl.innerHTML = `<select id="fd"><option value="">השכרה ומכירה</option><option value="rent">להשכרה</option><option value="sale">למכירה</option></select>
-<select id="fa"><option value="">כל האזורים</option>${AREAS.filter(a => areasHere.includes(a)).map(a => `<option>${a}</option>`).join('')}</select>
-<select id="fr"><option value="">כל החדרים</option><option value="1">1-1.5</option><option value="2">2-2.5</option><option value="3">3-3.5</option><option value="4">4+</option></select>
+<select id="fa" aria-label="אזור"><option value="">כל האזורים</option>${REG.map(([g]) => `<option value="${esc(g)}">${esc(g)}${cntR(g) ? ' (' + cntR(g) + ')' : ''}</option>`).join('')}</select>
+<select id="fn" aria-label="שכונה" hidden></select>
+<select id="frmin" aria-label="חדרים החל מ"><option value="">חדרים: החל מ־</option>${RMS.map(r => `<option value="${r}">מ־${r}</option>`).join('')}</select>
+<select id="frmax" aria-label="חדרים עד"><option value="">עד</option>${RMS.map(r => `<option value="${r}">עד ${r}</option>`).join('')}</select>
 <input id="fp" inputmode="numeric" placeholder="מחיר עד ₪">
-<div class="pl-fx2">${FEATS.map(f => `<button type="button" data-fx="${f}" aria-pressed="false">${f}</button>`).join('')}<button type="button" class="clr" data-fxclr hidden>ניקוי</button></div>`;
+<div class="pl-fx2">${FEATS.filter(f => f !== 'חיות מחמד').map(f => `<button type="button" data-fx="${f}" aria-pressed="false">${f}</button>`).join('')}<button type="button" class="clr" data-fxclr hidden>ניקוי</button></div>`;
   const FX = new Set();
   const FRX = { 'ממ״ד': /ממ["״׳']?ד|ממ["״]?ק|מרחב מוגן/, 'מרפסת': /מרפס/, 'חניה': /חני/, 'מעלית': /מעלית/, 'מחסן': /מחסן/, 'מיזוג': /מיזוג|מזגן|ממוזג/, 'מרוהטת': /מרוהט|ריהוט מלא/, 'חיות מחמד': /חיות מחמד|בעלי חיים מותר/, 'משופצת': /משופצ|שיפוץ|חדשה|מהניילון/, 'גינה': /גינה|גן פרטי|חצר/ };
   const hasF = (l, f) => (l.features || []).includes(f) || (f === 'ממ״ד' && (l.features || []).some(x => /ממ.?ד/.test(x))) || (FRX[f] && FRX[f].test((l.description || '').replace(/(ללא|בלי|אין)\s+\S+/g, '')));
@@ -244,13 +264,18 @@ async function mountBoard(el, filtersEl) {
     else if (c) { FX.clear(); filtersEl.querySelectorAll('[data-fx]').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); }
     else return;
     filtersEl.querySelector('[data-fxclr]').hidden = !FX.size; draw(); });
-  const q = new URLSearchParams(location.search); if (q.get('area')) filtersEl.querySelector('#fa').value = q.get('area');
-  const draw = () => { const d = filtersEl.querySelector('#fd').value, a = filtersEl.querySelector('#fa').value, r = filtersEl.querySelector('#fr').value, p = +filtersEl.querySelector('#fp').value.replace(/\D/g, '');
-    const F = L.filter(l => (!d || l.deal === d) && (!a || l.area === a) && (!r || (r === '4' ? l.rooms >= 4 : Math.floor(l.rooms || 0) === +r)) && (!p || !l.price || l.price <= p) && [...FX].every(f => hasF(l, f)));
+  const fa = filtersEl.querySelector('#fa'), fn = filtersEl.querySelector('#fn');
+  const fillHoods = () => { const g = fa.value, H = (REG.find(x => x[0] === g) || [, []])[1]; fn.hidden = !H.length;
+    fn.innerHTML = H.length ? `<option value="">כל השכונות ב${esc(g)}</option>` + H.map(h => `<option value="${esc(h)}">${esc(hName(h))}${cntH(h) ? ' (' + cntH(h) + ')' : ''}</option>`).join('') : ''; };
+  fa.addEventListener('input', () => { fillHoods(); });
+  const q = new URLSearchParams(location.search), qa = q.get('area');
+  if (qa) { const h = HAL[qa] || qa; if (H2R[h]) { fa.value = H2R[h]; fillHoods(); fn.value = h; } else { const g = (REG.find(x => x[0] === qa) || (RAL[qa] ? [RAL[qa][0]] : null)); if (g) { fa.value = g[0]; fillHoods(); } } }
+  const draw = () => { const d = filtersEl.querySelector('#fd').value, a = fa.value, nh = fn.hidden ? '' : fn.value, rmin = +filtersEl.querySelector('#frmin').value || 0, rmax = +filtersEl.querySelector('#frmax').value || 0, p = +filtersEl.querySelector('#fp').value.replace(/\D/g, '');
+    const F = L.filter(l => (!d || l.deal === d) && (!a || regsOf(l).includes(a)) && (!nh || inHood(l, nh)) && (!rmin || (+l.rooms || 0) >= rmin) && (!rmax || (l.rooms && +l.rooms <= rmax)) && (!p || !l.price || l.price <= p) && [...FX].every(f => hasF(l, f)));
     try { window.PN_open = openDetail; document.dispatchEvent(new CustomEvent('pn:list', { detail: F })); } catch (e) {}
     if (!L.length) { el.innerHTML = `<div class="pl-empty">עוד אין כאן מודעות. היו הראשונים לפרסם נכס, בחינם.</div>`; return; }
-    if (!F.length) { el.innerHTML = `<div class="pl-empty">אין כרגע מודעות שמתאימות לסינון.</div>`; return; }
-    if (a) { el.innerHTML = `<div class="pl-grid">${F.map(card).join('')}</div>`; deco(); return; }
+    if (!F.length) { const where = nh ? hName(nh) : a; el.innerHTML = `<div class="pl-empty">${where ? 'אין כרגע נכס שמתאים לסינון ב' + esc(where) + '.' : 'אין כרגע מודעות שמתאימות לסינון.'}<br><a class="pl-seek" href="index.html#seek=${encodeURIComponent(nh || a || '')}">🔎 נחפש לך${where ? ' ב' + esc(where) : ''} – השאירו פרטים</a></div>`; return; }
+    if (nh) { el.innerHTML = `<div class="pl-grid">${F.map(card).join('')}</div>`; deco(); return; }
     const by = {}; F.forEach(l => (by[l.area] = by[l.area] || []).push(l));
     el.innerHTML = Object.keys(by).sort((x, y) => AREAS.indexOf(x) - AREAS.indexOf(y)).map(k => `<h3 style="font:800 26px Heebo,sans-serif;margin:30px 0 14px">${esc(k)} <small style="font-size:15px;color:var(--mut)">${by[k].length} מודעות</small></h3><div class="pl-grid">${by[k].map(card).join('')}</div>`).join(''); deco();
   };
