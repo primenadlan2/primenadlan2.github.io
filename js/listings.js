@@ -91,7 +91,7 @@ function close() { if (md) { md.classList.remove('on'); document.body.style.over
 /* ---------- api ---------- */
 async function list(limit = 200) {
   if (!ready()) return [];
-  const r = await fetch(`${CFG.url}/rest/v1/listings_public?select=*&order=created_at.desc&limit=${limit}`, { headers: H() });
+  const r = await fetch(`${CFG.url}/rest/v1/listings_public?select=*&limit=${limit}`, { headers: H() });
   if (!r.ok) throw new Error('load ' + r.status); return r.json();
 }
 async function shrink(file) {
@@ -139,7 +139,7 @@ const isVid = u => /\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(String(u || ''));
 const pics = l => (l.photos || []).filter(u => !isVid(u)), vids = l => (l.photos || []).filter(isVid);
 const title = l => `${esc(l.kind || 'דירה')}${l.rooms ? ' ' + esc(l.rooms) + ' חד׳' : ''} · ${esc(l.area)}`;
 const card = l => `<article class="pl-card" data-l="${l.id}"><div class="pl-ph">${pics(l)[0] ? `<img loading="lazy" src="${esc(pics(l)[0])}" alt="${title(l)}">` : (vids(l)[0] ? `<video muted playsinline preload="metadata" src="${esc(vids(l)[0])}#t=0.5"></video>` : '')}<span class="pl-badge">${l.deal === 'sale' ? 'למכירה' : 'להשכרה'}</span>${(l.photos || []).length > 1 || vids(l).length ? `<span class="pl-cnt">${pics(l).length ? '📷 ' + pics(l).length : ''}${vids(l).length ? ' 🎬 ' + vids(l).length : ''}</span>` : ''}</div>
-<div class="pl-b"><span class="a">${title(l)}</span><span class="m">${[l.street && esc(l.street), l.sqm && esc(l.sqm) + ' מ״ר', l.floor && 'קומה ' + esc(l.floor)].filter(Boolean).join(' · ')}</span><span class="p">${nis(l.price)}</span><span class="d">פורסם ${ago(l.created_at)}</span></div></article>`;
+<div class="pl-b"><span class="a">${title(l)}</span><span class="m">${[l.street && esc(l.street), l.sqm && esc(l.sqm) + ' מ״ר', l.floor && 'קומה ' + esc(l.floor)].filter(Boolean).join(' · ')}</span><span class="p">${nis(l.price)}</span></div></article>`;
 let CACHE = [];
 function openDetail(l) {
   const pg = window.NPAGES && window.NPAGES[l.id];
@@ -150,9 +150,7 @@ function openDetail(l) {
   modal(`${l.photos && l.photos.length ? `<div class="pl-gal">${vids(l).concat(pics(l)).map(p => isVid(p) ? `<video controls playsinline preload="metadata" src="${esc(p)}#t=0.5"></video>` : `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
 <div class="pl-in"><h3>${title(l)}</h3><div style="font:800 24px Heebo,sans-serif;color:var(--gold,#b8945a)">${nis(l.price)}${l.deal === 'rent' && l.price ? ' <small style="font-size:15px;color:var(--mut)">לחודש</small>' : ''}</div>
 <div class="pl-chips">${[l.street, l.sqm && l.sqm + ' מ״ר', l.floor && 'קומה ' + l.floor, l.entry && 'כניסה ' + l.entry, ...(l.features || [])].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
-${l.description ? `<p style="white-space:pre-line;line-height:1.7;margin:8px 0 0">${esc(l.description)}</p>` : ''}
-<p style="font-size:13px;color:var(--mut);margin:12px 0 0">פורסם ${ago(l.created_at)}</p>
-<div class="pl-acts"><a class="pl-own" data-n="call" href="tel:${CFG.tel}">📞 לפרטים ותיאום צפייה</a>
+${l.description ? `<p style="white-space:pre-line;line-height:1.7;margin:8px 0 0">${esc(l.description)}</p>` : ''}<div class="pl-acts"><a class="pl-own" data-n="call" href="tel:${CFG.tel}">📞 לפרטים ותיאום צפייה</a>
 ${pg ? `<a class="pl-own" href="/n/${pg}.html">עמוד הנכס לשיתוף ↗</a>` : ''}
 <a class="pl-pri" data-n="wa" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(wa)}">💬 שליחת הודעה</a></div><p style="font-size:12px;color:#6b6f78;margin:8px 0 0">הפנייה ותיאום הצפייה מתבצעים מול פריים נדל״ן – משרד תיווך.</p></div>`);
   md.querySelectorAll('[data-n]').forEach(a => a.addEventListener('click', () => inquiry(l.id, a.dataset.n)));

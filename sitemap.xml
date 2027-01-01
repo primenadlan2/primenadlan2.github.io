@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://primenadlan.co.il/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://primenadlan.co.il/rent.html</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://primenadlan.co.il/n/0874cc34.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/n/955552ca.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/n/4fa2ecef.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/n/0d705985.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/n/f0c0d5b1.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/n/d960df38.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/n/a7fe8cd9.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/n/25f0a1c5.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/n/4b979432.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/accessibility.html</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-<url><loc>https://primenadlan.co.il/privacy.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://primenadlan.co.il/terms.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://primenadlan.co.il/a/lev.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://primenadlan.co.il/a/kerem.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://primenadlan.co.il/a/oldnorth.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://primenadlan.co.il/a/newnorth.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://primenadlan.co.il/a/ramataviv.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://primenadlan.co.il/a/northeast.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://primenadlan.co.il/a/yadeliyahu.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://primenadlan.co.il/a/jaffa.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://primenadlan.co.il/n/9187ccc4.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://primenadlan.co.il/n/73cf26f8.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://primenadlan.co.il/n/24e17074.html</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://primenadlan.co.il/n/e50b4931.html</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://primenadlan.co.il/n/cf99d4ff.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://primenadlan.co.il/n/8b5ac5e3.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://primenadlan.co.il/n/6c822bef.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://primenadlan.co.il/n/6ddac707.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://primenadlan.co.il/n/42e27e65.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://primenadlan.co.il/n/f1b62d65.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://primenadlan.co.il/rent.html</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://primenadlan.co.il/n/0874cc34.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/n/955552ca.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/n/4fa2ecef.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/n/0d705985.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/n/f0c0d5b1.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/n/d960df38.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/n/a7fe8cd9.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/n/25f0a1c5.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/n/4b979432.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/accessibility.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+<url><loc>https://primenadlan.co.il/privacy.html</loc></url><url><loc>https://primenadlan.co.il/terms.html</loc></url><url><loc>https://primenadlan.co.il/a/lev.html</loc></url><url><loc>https://primenadlan.co.il/a/kerem.html</loc></url><url><loc>https://primenadlan.co.il/a/oldnorth.html</loc></url><url><loc>https://primenadlan.co.il/a/newnorth.html</loc></url><url><loc>https://primenadlan.co.il/a/ramataviv.html</loc></url><url><loc>https://primenadlan.co.il/a/northeast.html</loc></url><url><loc>https://primenadlan.co.il/a/yadeliyahu.html</loc></url><url><loc>https://primenadlan.co.il/a/jaffa.html</loc></url>
+  <url><loc>https://primenadlan.co.il/n/9187ccc4.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://primenadlan.co.il/n/73cf26f8.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://primenadlan.co.il/n/24e17074.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://primenadlan.co.il/n/e50b4931.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://primenadlan.co.il/n/cf99d4ff.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://primenadlan.co.il/n/8b5ac5e3.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://primenadlan.co.il/n/6c822bef.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://primenadlan.co.il/n/6ddac707.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://primenadlan.co.il/n/42e27e65.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://primenadlan.co.il/n/f1b62d65.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
